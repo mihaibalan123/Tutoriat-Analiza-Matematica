@@ -48,3 +48,16 @@ Al treilea tutoriat despre șirurile de funcții: convergența simplă și conve
 - [Sursa LaTeX](TutoriatIII/Tutoriat3AM.tex)
 
 </details>
+
+
+<details>
+<summary><h2>Tutoriat #4 - 20.11.2026</h2></summary>
+
+### Descriere
+Al patrulea tutoriat despre continuitate: vecinătăți, puncte de acumulare și puncte izolate, cele trei definiții echivalente ale continuității (cu vecinătăți, cu ε–δ și cu șiruri) și cele trei tipuri de exerciții de la seminar (funcții pe mulțimi cu puncte izolate, „mărginit × zero” și funcții definite diferit pe ℚ și ℝ \ ℚ). Fiecare tip are exemple rezolvate pas cu pas, iar la final găsiți o listă de probleme propuse.
+
+### Fișier .pdf + Sursă
+- [Tutoriat IV (PDF)](TutoriatIV/Tutoriat4AM.pdf)
+- [Sursa LaTeX](TutoriatIV/Tutoriat4AM.tex)
+
+</details>

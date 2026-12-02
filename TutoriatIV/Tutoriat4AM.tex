@@ -1,0 +1,426 @@
+\documentclass[12pt, a4paper]{report}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[romanian]{babel}
+\usepackage{indentfirst}
+
+\usepackage{csquotes}
+\DeclareQuoteStyle{romanian}
+{\quotedblbase}
+{\textquotedblright}
+{\guillemotleft}
+{\guillemotright}
+
+\usepackage{setspace}
+\onehalfspacing
+
+\usepackage[margin=2.5cm]{geometry}
+
+\usepackage{graphicx}
+
+\usepackage[
+colorlinks,
+linkcolor={black},
+menucolor={black},
+citecolor={black},
+urlcolor={blue}
+]{hyperref}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{enumitem}
+
+\DeclarePairedDelimiter\abs{\lvert}{\rvert}
+
+% Notatii
+\newcommand{\V}{\mathcal{V}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\RQ}{\R \setminus \Q}
+\newcommand{\cerc}[1]{\textcircled{\scriptsize #1}}
+
+\usepackage{fancyhdr}
+
+\title{Analiză Matematică -- Tutoriat IV\\ Continuitate}
+\author{Ristea Octavian-Cristian \and Bălan Mihai}
+
+\begin{document}
+
+	\begin{titlepage}
+		\centering
+		\vspace*{2cm}
+		{\Huge \bfseries Analiză Matematică \par}
+		\vspace{1cm}
+		{\Large \bfseries Tutoriat IV: Continuitate \par}
+		\vspace{0.5cm}
+		{\large Vecinătăți, puncte de acumulare și continuitate \par}
+		\vfill
+		{\Large \textbf{Autori:} \\ Ristea Octavian-Cristian \\ Bălan Mihai \par}
+		\vspace{1.5cm}
+		{\large Universitatea din București \par}
+		{\large Facultatea de Matematică și Informatică \par}
+		\vspace{2cm}
+	\end{titlepage}
+
+	\fancypagestyle{main}{
+		\fancyhf{}
+		\renewcommand\headrulewidth{0.4pt}
+		\fancyhead[L]{\small Analiză Matematică -- Tutoriat IV}
+		\fancyhead[R]{\small Continuitate}
+		\fancyfoot[C]{\thepage}
+	}
+
+	\cleardoublepage
+	\tableofcontents
+	\cleardoublepage
+
+	\pagestyle{main}
+
+	%=====================================================================
+	\chapter{Vecinătăți și Puncte de Acumulare}
+	%=====================================================================
+
+	\section{Vecinătatea unui Punct}
+
+	\paragraph{Definiție.} Fie $a \in \R$ și $V \subseteq \R$. Spunem că $V$ este o \textbf{vecinătate} a lui $a$ și notăm $V \in \V(a)$ dacă
+	\[
+	V \in \V(a) \iff \exists\, \varepsilon > 0 \text{ astfel încât } (a - \varepsilon, a + \varepsilon) \subseteq V.
+	\]
+
+	\section{Punct de Acumulare și Punct Izolat}
+
+	\paragraph{Definiție.} Fie $A \subseteq \R$ și $a \in \R$. Spunem că $a$ este \textbf{punct de acumulare} pentru $A$ dacă orice vecinătate a lui $a$ conține cel puțin un element din $A$ diferit de $a$:
+	\[
+	\forall\, V \in \V(a), \quad \big(V \setminus \{a\}\big) \cap A \neq \emptyset.
+	\]
+	Echivalent, cu intervale:
+	\[
+	\forall\, \varepsilon > 0, \quad \big((a - \varepsilon, a + \varepsilon) \setminus \{a\}\big) \cap A \neq \emptyset.
+	\]
+
+	\paragraph{Definiție.} Un punct $a \in A$ se numește \textbf{punct izolat} al lui $A$ dacă există $V \in \V(a)$ astfel încât $V \cap A = \{a\}$ (punctul ``stă singur'' pe o rază $\varepsilon$).
+
+	\paragraph{Proprietăți.}
+	\begin{itemize}
+		\item Un punct de acumulare \textbf{nu} trebuie să aparțină lui $A$. De aceea definiția îl exclude pe $a$, prin $V \setminus \{a\}$.
+		\item Dacă $a$ este punct de acumulare, atunci orice vecinătate a lui $a$ conține o \textbf{infinitate} de elemente din $A$ (condiția are loc pentru orice $\varepsilon > 0$, oricât de mic).
+		\item Un punct al lui $A$ este fie punct de acumulare, fie punct izolat al lui $A$.
+	\end{itemize}
+
+	%=====================================================================
+	\chapter{Continuitate}
+	%=====================================================================
+
+	\section{Definiții Echivalente}
+
+	Fie $f : A \to \R$ și $x_0 \in A$. Următoarele afirmații sunt echivalente și fiecare înseamnă că \textbf{$f$ este continuă în $x_0$}:
+
+	\begin{enumerate}[label=\cerc{\arabic*}]
+		\item \textbf{cu vecinătăți:}
+		\[
+		\forall\, V \in \V\big(f(x_0)\big) \;\; \exists\, U \in \V(x_0) \text{ astfel încât } f(U \cap A) \subseteq V;
+		\]
+		\item \textbf{cu $\varepsilon$--$\delta$:}
+		\[
+		\forall\, \varepsilon > 0 \;\; \exists\, \delta > 0 \text{ astfel încât } \forall\, x \in A \text{ cu } \abs{x - x_0} < \delta \implies \abs{f(x) - f(x_0)} < \varepsilon;
+		\]
+		\item \textbf{cu șiruri (Heine):}
+		\[
+		\forall\, (x_n)_n \subseteq A \text{ cu } x_n \to x_0 \implies f(x_n) \to f(x_0).
+		\]
+	\end{enumerate}
+
+	\section{Rezultate Folosite la Exerciții}
+
+	\paragraph{Punct izolat.} Orice funcție este continuă într-un punct izolat al domeniului. Acolo nu are sens limita (nici limitele laterale).
+
+	\paragraph{Punct de acumulare.} Dacă $x_0 \in A$ este punct de acumulare al lui $A$, atunci
+	\[
+	f \text{ continuă în } x_0 \iff \lim_{x \to x_0} f(x) = f(x_0).
+	\]
+	\textit{Așadar continuitatea nu înseamnă mereu ``limita = valoarea''; asta e valabil doar în punctele de acumulare.}
+
+	\paragraph{Mărginit $\times$ zero.} Dacă $g$ este mărginită și $u(x) \to 0$, atunci $u(x) \cdot g(x) \to 0$. De exemplu, $x \sin \frac1x \xrightarrow{x \to 0} 0$.
+
+	\paragraph{Propoziția de la seminar.} Fie $h, g : \R \to \R$ continue și
+	\[
+	f(x) =
+	\begin{cases}
+		h(x), & x \in \Q \\
+		g(x), & x \in \RQ
+	\end{cases}.
+	\]
+	Atunci $f$ este continuă în $x_0 \iff h(x_0) = g(x_0)$.
+
+	\paragraph{Discontinuitate (Heine negat).} Pentru a arăta că $f$ \textbf{nu} este continuă în $x_0$, găsim:
+	\begin{itemize}
+		\item două șiruri $x_n \to x_0$, $y_n \to x_0$ cu $\displaystyle \lim_{n \to \infty} f(x_n) \neq \lim_{n \to \infty} f(y_n)$, sau
+		\item un șir $x_n \to x_0$ cu $f(x_n) \not\to f(x_0)$.
+	\end{itemize}
+
+	%=====================================================================
+	\chapter{Cum Rezolvăm un Exercițiu}
+	%=====================================================================
+
+	La seminar au apărut trei tipuri de exerciții. Pentru fiecare, modul de gândire este următorul.
+
+	\section{Tipul 1: Funcție pe o Mulțime cu Puncte Izolate}
+
+	Întrebarea-cheie este: \textbf{$x_0$ e punct izolat sau punct de acumulare?}
+	\begin{itemize}
+		\item Dacă e \textbf{izolat}, $f$ e automat continuă: găsim $U \in \V(x_0)$ cu $U \cap A = \{x_0\}$ și am terminat, pentru că $f(U \cap A) = \{f(x_0)\} \subseteq V$.
+		\item Dacă e \textbf{de acumulare}, lucrăm normal (cu șiruri sau cu $\varepsilon$--$\delta$).
+	\end{itemize}
+
+	\section{Tipul 2: ``Mărginit $\times$ zero'' (tip $x \sin \frac1x$)}
+
+	\begin{enumerate}[label=\textbf{Pas \arabic*:}, leftmargin=*, align=left]
+		\item În afara punctului de lipire (de obicei pe $\R^*$), $f$ e o compunere / produs de funcții elementare, deci continuă.
+		\item În punctul de lipire (de obicei $0$) împărțim funcția în doi factori: unul care tinde la $0$ și unul mărginit ($\sin$, $\cos$, $(-1)^n$ \ldots).
+		\item Scriem o inegalitate $\abs{f(x) - f(0)} \le (\text{ceva} \to 0)$ și aplicăm criteriul cleștelui.
+		\item Dacă rămâne doar factorul mărginit, fără nimic care să tindă la $0$, căutăm \textbf{două șiruri} cu limite diferite.
+	\end{enumerate}
+
+	\section{Tipul 3: $h$ pe $\Q$, $g$ pe $\RQ$}
+
+	Atât $\Q$, cât și $\RQ$ sunt \textbf{dense} în $\R$, deci orice punct $x_0$ poate fi aproximat atât cu raționale (unde $f$ se comportă ca $h$), cât și cu iraționale (unde $f$ se comportă ca $g$). Așadar $f$ poate fi continuă doar acolo unde $h(x_0) = g(x_0)$.
+
+	\begin{enumerate}[label=\textbf{Pas \arabic*:}, leftmargin=*, align=left]
+		\item Rezolvăm ecuația $h(x) = g(x)$ pe domeniu.
+		\item În soluțiile ecuației arătăm continuitatea cu o inegalitate cu modul + criteriul cleștelui.
+		\item În restul punctelor arătăm discontinuitatea cu două șiruri cu limite diferite: unul de raționale și unul de iraționale.
+	\end{enumerate}
+
+	%=====================================================================
+	\chapter{Exemple Rezolvate}
+	%=====================================================================
+
+	\section{Exemplul 1.1 (Tipul 1)}
+
+	Fie $f : \{-1, 0, 2\} \to \R$, $f(x) = 2x + 1$. Studiați continuitatea.
+
+	\begin{enumerate}[label=\textbf{\arabic*.}]
+		\item \textbf{Ce fel de puncte am?} Domeniul e finit, deci toate punctele sunt izolate. Distanța minimă între două puncte din $A$ este $1$ (între $-1$ și $0$).
+		\item \textbf{Aleg $U$.} Fie $x_0 \in A$ și $V \in \V\big(f(x_0)\big)$ arbitrară. Iau $U = \left(x_0 - \frac12, x_0 + \frac12\right) \in \V(x_0)$. Raza $\frac12$ e mai mică decât distanța până la orice alt punct, deci $U \cap A = \{x_0\}$.
+		\item \textbf{Verific incluziunea.} $f(U \cap A) = \{f(x_0)\} \subseteq V$, pentru că orice vecinătate își conține punctul.
+		\item \textbf{Concluzie:} $f$ e continuă în $-1$, $0$ și $2$, deci pe tot domeniul.
+	\end{enumerate}
+
+	\textit{De reținut:} $\displaystyle \lim_{x \to 0} f(x)$ nu are sens, fiindcă în jurul lui $0$ nu există alte puncte din $A$.
+
+	\section{Exemplul 1.2 (Tipul 1)}
+
+	Fie $A = \{0\} \cup \left\{\frac1n : n \in \N^*\right\}$, $f : A \to \R$, $f(0) = 0$, $f\!\left(\frac1n\right) = \dfrac{(-1)^n}{n}$. Studiați continuitatea.
+
+	\begin{enumerate}[label=\textbf{\arabic*.}]
+		\item \textbf{Ce fel de puncte am?} Punctele $\frac1n$ sunt izolate, dar $0$ este punct de acumulare ($\frac1n \to 0$). Deci avem două cazuri.
+		\item \textbf{Cazul $x_0 = \frac1n$ (izolat).} Vecinul cel mai apropiat este $\frac{1}{n+1}$, la distanța
+		\[
+		\frac1n - \frac{1}{n+1} = \frac{1}{n(n+1)}.
+		\]
+		Vecinul din stânga, $\frac{1}{n-1}$, e mai departe. Iau $r = \frac{1}{n(n+1)}$ și $U = \left(\frac1n - r, \frac1n + r\right)$. Atunci $U \cap A = \left\{\frac1n\right\}$, deci $f$ e continuă în $\frac1n$, exact ca la Exemplul 1.1.
+		\item \textbf{Cazul $x_0 = 0$ (de acumulare).} Aici e munca reală; folosim șiruri. Pentru orice $x \in A$ avem $\abs{f(x)} = \abs{x}$: dacă $x = \frac1n$, atunci $\abs{f(x)} = \frac1n = x$, iar $f(0) = 0$. Fie $(x_k)_k \subseteq A$ cu $x_k \to 0$. Atunci
+		\[
+		\abs{f(x_k) - f(0)} = \abs{x_k} \to 0 \implies f(x_k) \to f(0).
+		\]
+		\item \textbf{Concluzie:} $f$ e continuă pe $A$.
+	\end{enumerate}
+
+	\paragraph{Contrast.} Dacă $f\!\left(\frac1n\right) = (-1)^n$ (fără împărțirea la $n$) și $f(0) = 0$, în $0$ nu mai merge. Pe șirul $x_k = \frac{1}{2k} \to 0$ avem
+	\[
+	f(x_k) = (-1)^{2k} = 1 \not\to 0 = f(0),
+	\]
+	deci $f$ nu e continuă în $0$.
+
+	\section{Exemplul 2.1 (Tipul 2)}
+
+	Fie $f : \R \to \R$,
+	\[
+	f(x) =
+	\begin{cases}
+		\sin x \cdot \sin \dfrac1x, & x \neq 0 \\[2mm]
+		0, & x = 0
+	\end{cases}.
+	\]
+
+	\begin{enumerate}[label=\textbf{\arabic*.}]
+		\item \textbf{Pe $\R^*$.} $x \mapsto \frac1x$ și $\sin$ sunt continue, iar produsul și compunerea păstrează continuitatea. Deci $f$ e continuă pe $\R^*$.
+		\item \textbf{În $0$: identific factorii.} $\sin x \to 0$ când $x \to 0$, iar $\abs{\sin \frac1x} \le 1$.
+		\item \textbf{Inegalitatea.} Folosind $\abs{\sin x} \le \abs{x}$:
+		\[
+		\abs{f(x) - f(0)} = \abs{\sin x} \cdot \abs{\sin \tfrac1x} \le \abs{\sin x} \le \abs{x},
+		\]
+		adică $-\abs{x} \le \sin x \cdot \sin \frac1x \le \abs{x}$. Ambele margini tind la $0$, deci din criteriul cleștelui $\displaystyle \lim_{x \to 0} f(x) = 0$.
+		\item \textbf{Compar cu valoarea.} $\displaystyle \lim_{x \to 0} f(x) = 0 = f(0)$, deci $f$ e continuă în $0$ și, în final, pe $\R$.
+	\end{enumerate}
+
+	\section{Exemplul 2.2 (Tipul 2, cu parametru)}
+
+	Fie $f : \R \to \R$,
+	\[
+	f(x) =
+	\begin{cases}
+		x \sin \dfrac1x, & x > 0 \\[2mm]
+		x^2 + a, & x \le 0
+	\end{cases}.
+	\]
+	Aflați $a \in \R$ astfel încât $f$ să fie continuă pe $\R$.
+
+	\begin{enumerate}[label=\textbf{\arabic*.}]
+		\item \textbf{Pe $(-\infty, 0)$ și $(0, +\infty)$.} Pe fiecare interval, $f$ e dată de o singură formulă elementară, deci e continuă oricare ar fi $a$.
+		\item \textbf{În $0$} formulele diferă, deci lucrăm cu limitele laterale:
+		\begin{itemize}
+			\item la stânga: $\displaystyle l_s = \lim_{\substack{x \to 0 \\ x < 0}} (x^2 + a) = a$;
+			\item la dreapta: $\abs{x \sin \frac1x} \le \abs{x} \to 0$, deci $l_d = 0$ (mărginit $\times$ zero);
+			\item valoarea: $f(0) = 0^2 + a = a$.
+		\end{itemize}
+		\item \textbf{Condiția.} $f$ e continuă în $0 \iff l_s = l_d = f(0) \iff a = 0 = a \iff a = 0$.
+		\item \textbf{Concluzie:} $f$ e continuă pe $\R \iff a = 0$.
+	\end{enumerate}
+
+	\section{Exemplul 3.1 (Tipul 3)}
+
+	Fie $f : \R \to \R$,
+	\[
+	f(x) =
+	\begin{cases}
+		x^2, & x \in \Q \\
+		3x - 2, & x \in \RQ
+	\end{cases}.
+	\]
+
+	\begin{enumerate}[label=\textbf{\arabic*.}]
+		\item \textbf{Rezolvăm $h(x) = g(x)$.} $x^2 = 3x - 2 \iff x^2 - 3x + 2 = 0 \iff x \in \{1, 2\}$.
+		\item \textbf{Continuitate în $x_0 = 1$} (în $2$ se face la fel). Avem $f(1) = 1 = h(1) = g(1)$. Fie $x_n \to 1$ oarecare. Pentru fiecare $n$, $x_n$ e fie rațional, fie irațional, deci
+		\[
+		0 \le \abs{f(x_n) - f(1)} \le \abs{x_n^2 - 1} + \abs{3x_n - 2 - 1},
+		\]
+		pentru că unul dintre termeni este exact $\abs{f(x_n) - f(1)}$, iar celălalt e $\ge 0$. Ambii termeni tind la $0$, fiindcă $x^2$ și $3x - 2$ sunt continue și valorează $1$ în $1$. Din criteriul cleștelui, $f(x_n) \to f(1)$.
+		\item \textbf{Discontinuitate în $x_0 \notin \{1, 2\}$.} Construim explicit șirurile:
+		\begin{itemize}
+			\item $y_n \in \Q$ cu $\abs{y_n - x_0} < \frac1n$ (există, prin densitatea lui $\Q$), deci $y_n \to x_0$;
+			\item $z_n = y_n + \frac{\sqrt2}{n}$, care este irațional și $z_n \to x_0$.
+		\end{itemize}
+		Atunci $f(y_n) = y_n^2 \to x_0^2$, iar $f(z_n) = 3z_n - 2 \to 3x_0 - 2$. Cum $x_0^2 \neq 3x_0 - 2$, $f$ nu are limită în $x_0$, deci nu e continuă.
+		\item \textbf{Concluzie:} $f$ e continuă exact în $1$ și $2$.
+	\end{enumerate}
+
+	\section{Exemplul 3.2 (Tipul 3)}
+
+	Fie $f : \R \to \R$,
+	\[
+	f(x) =
+	\begin{cases}
+		x, & x \in \Q \\
+		\abs{x}, & x \in \RQ
+	\end{cases}.
+	\]
+
+	\begin{enumerate}[label=\textbf{\arabic*.}]
+		\item \textbf{Rezolvăm $h(x) = g(x)$.} $x = \abs{x} \iff x \ge 0$, deci soluțiile formează tot intervalul $[0, +\infty)$.
+		\item \textbf{Continuitate pe $[0, +\infty)$.}
+		\begin{itemize}
+			\item Pe $(0, +\infty)$: pentru $x > 0$ avem $\abs{x} = x$, deci $f(x) = x$ indiferent dacă $x$ e rațional sau nu. $f$ coincide cu identitatea pe o vecinătate, deci e continuă.
+			\item În $0$: $\abs{f(x) - f(0)} \le \abs{x} + \abs{x} = 2\abs{x} \to 0$.
+		\end{itemize}
+		\item \textbf{Discontinuitate pe $(-\infty, 0)$.} Fie $x_0 < 0$. Pe raționale $y_n \to x_0$ avem $f(y_n) = y_n \to x_0$, iar pe iraționale $z_n \to x_0$ avem $f(z_n) = \abs{z_n} \to \abs{x_0} = -x_0$. Cum $x_0 \neq -x_0$, $f$ nu e continuă în $x_0$.
+		\item \textbf{Concluzie:} $f$ e continuă exact pe $[0, +\infty)$.
+	\end{enumerate}
+
+	%=====================================================================
+	\chapter{Probleme Propuse}
+	%=====================================================================
+
+	\section{Vecinătăți (încălzire)}
+
+	\textbf{Decideți dacă $V \in \V(a)$.} Dacă da, dați un $\varepsilon > 0$ bun; dacă nu, justificați.
+
+	\begin{enumerate}[label=\textbf{\arabic*.}]
+		\item $a = 3$, \; $V = (2;\, 3{,}1)$
+		\item $a = 0$, \; $V = [0, 1]$
+		\item $a = 2$, \; $V = (1, 5) \setminus \{3\}$
+		\item $a = -1$, \; $V = (-\infty, 0) \cup \{7\}$
+		\item $a = 1$, \; $V = \Q$
+		\item $a = \sqrt2$, \; $V = \RQ$
+		\item $a = 0$, \; $V = [-1, 1] \setminus \left\{\frac1n : n \in \N^*\right\}$
+	\end{enumerate}
+
+	\textit{Bonus:} arătați că intersecția a două vecinătăți ale lui $a$ este tot o vecinătate a lui $a$, dar intersecția tuturor vecinătăților lui $a$ nu mai este.
+
+	\section{Puncte Izolate (Tipul 1)}
+
+	\begin{enumerate}[label=\textbf{\arabic*.}]
+		\item $f : \{1, 2, 3, 4\} \to \R$, $f(x) = \frac1x$. Arătați cu definiția cu vecinătăți că $f$ este continuă în $x_0 = 3$ (alegeți explicit $U$). Explicați de ce $\displaystyle \lim_{x \to 3} f(x)$ nu are sens.
+		\item Arătați că orice funcție $f : \Z \to \R$ este continuă.
+		\item $f : [0, 1] \cup \{2\} \to \R$, $f(x) = x$ pentru $x \in [0,1]$ și $f(2) = 100$. Este $f$ continuă? Unde?
+		\item $A = \left\{\frac1n : n \in \N^*\right\} \cup \{0\}$, $f : A \to \R$, $f\!\left(\frac1n\right) = (-1)^n$, $f(0) = 0$. Studiați continuitatea lui $f$ în fiecare punct al lui $A$.
+		\item Aceeași mulțime $A$, dar $f\!\left(\frac1n\right) = \frac1n$ și $f(0) = c$. Pentru ce $c$ este $f$ continuă pe $A$?
+	\end{enumerate}
+
+	\section{``Mărginit $\times$ zero'' și Oscilații (Tipul 2)}
+
+	\textbf{Studiați continuitatea funcțiilor $f : \R \to \R$} (la punctul 2: $f : [0, +\infty) \to \R$).
+
+	\begin{enumerate}[label=\textbf{\arabic*.}]
+		\item $f(x) = x^2 \cos \frac1x$ pentru $x \neq 0$, $f(0) = 0$.
+		\item $f(x) = x^\alpha \sin \frac1x$ pentru $x > 0$, $f(0) = 0$. Pentru ce $\alpha \in \R$ este $f$ continuă în $0$?
+		\item $f(x) = x \sin \frac1x$ pentru $x \neq 0$, $f(0) = 1$. Unde este $f$ discontinuă?
+		\item $f(x) = \sin \frac1x$ pentru $x \neq 0$, $f(0) = a$. Arătați că nu există $a \in \R$ pentru care $f$ e continuă în $0$ (cu două șiruri).
+		\item $f(x) = x \left[\frac1x\right]$ pentru $x \neq 0$ ($[\,\cdot\,]$ = partea întreagă), $f(0) = a$. Aflați $a$ astfel încât $f$ să fie continuă în $0$. Este $f$ continuă în $x_0 = \frac12$?
+	\end{enumerate}
+
+	\textit{Capcană de discutat:} în seminar s-a tăiat calculul
+	\[
+	\lim_{x \to 0} \frac{\sin \frac1x}{\frac1x} = \lim_{y} \frac{\sin y}{y} = 1.
+	\]
+	De ce e greșit? (Aici $y = \frac1x \to \infty$, nu $y \to 0$.)
+
+	\section{Parametri (tip examen)}
+
+	\textbf{Determinați parametrii reali astfel încât $f$ să fie continuă pe domeniul ei.}
+
+	\begin{enumerate}[label=\textbf{\arabic*.}]
+		\item $f(x) =
+		\begin{cases}
+			ax + 3, & x < 1 \\
+			5, & x = 1 \\
+			x^2 + b, & x > 1
+		\end{cases}$
+		\item $f(x) =
+		\begin{cases}
+			\dfrac{\sin(ax)}{x}, & x < 0 \\[2mm]
+			2, & x = 0 \\[1mm]
+			\dfrac{\ln(1 + bx)}{x}, & x > 0
+		\end{cases}
+		\quad (b > 0)$
+		\item $f : [-3, +\infty) \to \R$, $f(x) =
+		\begin{cases}
+			\dfrac{\sqrt{x + 3} - 2}{x - 1}, & x \neq 1 \\[2mm]
+			a, & x = 1
+		\end{cases}$
+		\item $f(x) =
+		\begin{cases}
+			x^2 + ax, & x \le 2 \\
+			a^2 x, & x > 2
+		\end{cases}$
+	\end{enumerate}
+
+	\section{Funcții Definite pe $\Q$ și $\RQ$ (Tipul 3)}
+
+	\textbf{Găsiți punctele de continuitate.} Folosiți propoziția de la seminar, dar la cel puțin un punct faceți demonstrația completă cu șiruri.
+
+	\begin{enumerate}[label=\textbf{\arabic*.}]
+		\item $f : \R \to \R$, $f(x) = x^2$ pe $\Q$ și $f(x) = x + 2$ pe $\RQ$.
+		\item $f : \R \to \R$, $f(x) = x$ pe $\Q$ și $f(x) = -x$ pe $\RQ$.
+		\item $f : [0, 2\pi] \to \R$, $f(x) = \sin x$ pe $\Q$ și $f(x) = \cos x$ pe $\RQ$.
+		\item $f : \left[-\frac12, 2\right] \to \R$, $f(x) = x^3$ pe $\Q$ și $f(x) = x$ pe $\RQ$.
+		\item Funcția lui Dirichlet: $f(x) = 1$ pe $\Q$ și $f(x) = 0$ pe $\RQ$. Arătați direct, cu șiruri, că $f$ nu e continuă nicăieri.
+		\item $f(x) = 1$ pe $\Q$ și $f(x) = -1$ pe $\RQ$. Arătați că $f$ nu e continuă nicăieri, dar $\abs{f}$ și $f^2$ sunt continue pe $\R$. Ce concluzie trageți?
+		\item \textit{Construcție:} dați exemplu de $f : \R \to \R$ continuă exact în punctele $1, 2, 3$. Apoi una continuă exact în punctele lui $\Z$.
+	\end{enumerate}
+
+\end{document}
