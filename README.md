@@ -35,3 +35,16 @@ Al doilea tutoriat despre seriile de puteri: raza de convergență, natura serie
 - [Sursa LaTeX](TutoriatII/Tutoriat2AM.tex)
 
 </details>
+
+
+<details>
+<summary><h2>Tutoriat #3 - 13.11.2026</h2></summary>
+
+### Descriere
+Al treilea tutoriat despre șirurile de funcții: convergența simplă și convergența uniformă, transportul continuității prin convergență uniformă și pașii de rezolvare a unui exercițiu (tabelul de variație și majorare / minorare). Am inclus toate exemplele rezolvate la tablă, iar la final găsiți o listă de probleme propuse.
+
+### Fișier .pdf + Sursă
+- [Tutoriat III (PDF)](TutoriatIII/Tutoriat3AM.pdf)
+- [Sursa LaTeX](TutoriatIII/Tutoriat3AM.tex)
+
+</details>

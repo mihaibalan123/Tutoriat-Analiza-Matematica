@@ -1,0 +1,466 @@
+\documentclass[12pt, a4paper]{report}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[romanian]{babel}
+\usepackage{indentfirst}
+
+\usepackage{csquotes}
+\DeclareQuoteStyle{romanian}
+{\quotedblbase}
+{\textquotedblright}
+{\guillemotleft}
+{\guillemotright}
+
+\usepackage{setspace}
+\onehalfspacing
+
+\usepackage[margin=2.5cm]{geometry}
+
+\usepackage{graphicx}
+
+\usepackage[
+colorlinks,
+linkcolor={black},
+menucolor={black},
+citecolor={black},
+urlcolor={blue}
+]{hyperref}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{enumitem}
+\usepackage{centernot}
+
+\DeclarePairedDelimiter\abs{\lvert}{\rvert}
+
+% Notatii pentru convergenta simpla / uniforma
+\newcommand{\sconv}[1]{\xrightarrow[{#1}]{\;s\;}}
+\newcommand{\uconv}[1]{\xrightarrow[{#1}]{\;u\;}}
+\newcommand{\nuconv}[1]{\centernot{\xrightarrow[{#1}]{\;u\;}}}
+\newcommand{\cerc}[1]{\textcircled{\scriptsize #1}}
+
+\usepackage{fancyhdr}
+
+\title{Analiză Matematică -- Tutoriat III\\ Șiruri de Funcții}
+\author{Ristea Octavian-Cristian \and Bălan Mihai}
+
+\begin{document}
+
+	\begin{titlepage}
+		\centering
+		\vspace*{2cm}
+		{\Huge \bfseries Analiză Matematică \par}
+		\vspace{1cm}
+		{\Large \bfseries Tutoriat III: Șiruri de Funcții \par}
+		\vspace{0.5cm}
+		{\large Convergență simplă și convergență uniformă \par}
+		\vfill
+		{\Large \textbf{Autori:} \\ Ristea Octavian-Cristian \\ Bălan Mihai \par}
+		\vspace{1.5cm}
+		{\large Universitatea din București \par}
+		{\large Facultatea de Matematică și Informatică \par}
+		\vspace{2cm}
+	\end{titlepage}
+
+	\fancypagestyle{main}{
+		\fancyhf{}
+		\renewcommand\headrulewidth{0.4pt}
+		\fancyhead[L]{\small Analiză Matematică -- Tutoriat III}
+		\fancyhead[R]{\small Șiruri de Funcții}
+		\fancyfoot[C]{\thepage}
+	}
+
+	\cleardoublepage
+	\tableofcontents
+	\cleardoublepage
+
+	\pagestyle{main}
+
+	%=====================================================================
+	\chapter{Șiruri de Funcții}
+	%=====================================================================
+
+	Fie $(f_n)_{n \ge 0}$ un șir de funcții oarecare, $f_n : A \to \mathbb{R}$, $A \subseteq \mathbb{R}$, și fie $f : A \to \mathbb{R}$. Ne interesează două tipuri de convergență ale șirului $(f_n)_n$ către $f$: \textbf{simplă} (punct cu punct) și \textbf{uniformă}.
+
+	\section{Convergența Simplă}
+
+	Spunem că $(f_n)_n$ \textbf{converge simplu} la $f$ pe $A$ și notăm $f_n \sconv{A} f$ dacă
+	\[
+	\lim_{n \to \infty} f_n(x) = f(x), \qquad \forall\, x \in A.
+	\]
+	\textit{Altfel spus: pentru fiecare $x \in A$ fixat, șirul numeric $\big(f_n(x)\big)_n$ are limita $f(x)$.}
+
+	\section{Convergența Uniformă}
+
+	Spunem că $(f_n)_n$ \textbf{converge uniform} la $f$ pe $A$ și notăm $f_n \uconv{A} f$ dacă
+	\[
+	\forall\, \varepsilon > 0 \;\; \exists\, N \in \mathbb{N} \text{ a.î. } \abs{f_n(x) - f(x)} < \varepsilon, \qquad \forall\, n \ge N, \; \boxed{\forall\, x \in A}.
+	\]
+	\textit{Diferența față de convergența simplă: același $N$ trebuie să funcționeze \textbf{pentru toți} $x \in A$ simultan (nu depinde de $x$).}
+
+	\section{Proprietăți}
+
+	\cerc{$P_1$} \; Convergența uniformă implică convergența simplă:
+	\[
+	f_n \uconv{A} f \implies f_n \sconv{A} f.
+	\]
+	Reciproca \textbf{nu} este adevărată (vezi Exemplul 3.1).
+
+	\medskip
+	\cerc{$P_2$} \; Caracterizarea cu supremum (\textit{asta folosim în practică}):
+	\[
+	f_n \uconv{A} f \iff \lim_{n \to \infty} \, \sup_{x \in A} \abs{f_n(x) - f(x)} = 0.
+	\]
+
+	\section{Transportul Continuității prin Convergență Uniformă}
+
+	\paragraph{Teoremă.} Dacă
+	\[
+	\left.
+	\begin{array}{l}
+		f_n \uconv{A} f \\[2mm]
+		f_n \text{ continuă pe } A, \; \forall\, n \in \mathbb{N}
+	\end{array}
+	\right\}
+	\implies f \text{ continuă pe } A.
+	\]
+
+	\paragraph{Consecință (forma folosită la exerciții).} Dacă
+	\[
+	\left.
+	\begin{array}{l}
+		f_n \sconv{A} f \\[2mm]
+		f_n \text{ continuă pe } A, \; \forall\, n \in \mathbb{N} \\[2mm]
+		f \textbf{ nu} \text{ este continuă pe } A
+	\end{array}
+	\right\}
+	\implies f_n \nuconv{A} f \quad (f_n \text{ \textbf{nu} converge uniform la } f).
+	\]
+
+	\textit{Atenție:} dacă $f$ iese continuă, \textbf{nu} putem concluziona nimic din teoremă -- trebuie studiat supremumul cu \cerc{$P_2$}.
+
+	%=====================================================================
+	\chapter{Cum Rezolvăm un Exercițiu}
+	%=====================================================================
+
+	La fiecare exercițiu se cere, de regulă, \textbf{CS / CU}: studiul convergenței simple și al convergenței uniforme pe o mulțime $A$.
+
+	\section{Pasul 1: Convergența Simplă}
+
+	Fie $x \in A$ \textbf{fixat}. Calculăm
+	\[
+	\lim_{n \to \infty} f_n(x) = \underbrace{\big[\;\dots\;\big]}_{f(x)} \implies f_n \sconv{A} f.
+	\]
+	De multe ori rezultatul depinde de $x$ (de exemplu, separat pentru $x = 0$ și $x > 0$, sau pentru $x < 1$ și $x = 1$), deci $f$ poate fi definită pe ramuri. Dacă pentru un anumit $x \in A$ limita este infinită sau nu există, atunci șirul \textbf{nu} converge simplu pe $A$ (vezi Exemplul 3.3).
+
+	\section{Pasul 2: Convergența Uniformă}
+
+	\paragraph{Cazul 1:} $f$ \textbf{nu} este continuă pe $A$ (și $f_n$ sunt continue) $\implies f_n \nuconv{A} f$ (din Consecința teoremei de transport).
+
+	\paragraph{Cazul 2:} $f$ este continuă pe $A$ $\implies$ aplicăm \cerc{$P_2$} și studiem
+	\[
+	\sup_{x \in A} \abs{f_n(x) - f(x)}.
+	\]
+	Avem două metode.
+
+	\subsection*{Metoda \cerc{1}: Tabelul de variație}
+
+	\begin{enumerate}[label=\textbf{Pas \arabic*:}, leftmargin=*, align=left]
+		\item Notăm $g_n(x) = \abs{f_n(x) - f(x)}$, $g_n : A \to \mathbb{R}$.
+		\item Explicităm modulul (studiem semnul expresiei din modul pe $A$).
+		\item Calculăm $g_n'(x)$, rezolvăm $g_n'(x) = 0$ și facem tabelul de variație:
+		\[
+		\begin{array}{c|ccccc}
+			x & \cdots & & x_n & & \cdots \\ \hline
+			g_n'(x) & & + \; + & 0 & - \; - & \\ \hline
+			g_n(x) & & \nearrow & g_n(x_n) & \searrow &
+		\end{array}
+		\]
+		\item Din tabel citim $\displaystyle \sup_{x \in A} g_n(x)$ (maximul sau o limită la capăt) și apoi calculăm limita când $n \to \infty$.
+	\end{enumerate}
+
+	\textit{Exemplu de citire:} dacă tabelul arată
+	\[
+	\begin{array}{c|ccccc}
+		x & -\infty & & 0 & & +\infty \\ \hline
+		g_n'(x) & & + \; + & 0 & - \; - & \\ \hline
+		g_n(x) & 0 & \nearrow & \frac{1}{n} & \searrow & 0
+	\end{array}
+	\]
+	atunci $\displaystyle \sup_{x \in \mathbb{R}} g_n(x) = \frac{1}{n}$ și cum $\displaystyle \lim_{n \to \infty} \frac{1}{n} = 0$, avem $f_n \uconv{\mathbb{R}} f$.
+
+	\subsection*{Metoda \cerc{2}: Majorare / minorare}
+
+	\textbf{(a) Pentru a arăta că \textit{este} CU} -- găsim un șir numeric $a_n$, independent de $x$:
+	\[
+	0 \le \sup_{x \in A} \abs{f_n(x) - f(x)} \le a_n \xrightarrow{n} 0 \implies \lim_{n \to \infty} \sup_{x \in A} \abs{f_n(x) - f(x)} = 0 \implies f_n \uconv{A} f
+	\]
+	(criteriul cleștelui).
+
+	\textbf{(b) Pentru a arăta că \textit{nu este} CU} -- alegem convenabil un punct $x_n \in A$ (poate depinde de $n$):
+	\[
+	\sup_{x \in A} \abs{f_n(x) - f(x)} \ge \abs{f_n(x_n) - f(x_n)} = b_n \xrightarrow{n} b \neq 0 \implies f_n \nuconv{A} f.
+	\]
+
+	%=====================================================================
+	\chapter{Exemple Rezolvate}
+	%=====================================================================
+
+	\section{Exemplul 1}
+
+	Fie $f_n : [0,1] \to \mathbb{R}$, $f_n(x) = x^{2n} - x^n$. Să se studieze convergența simplă și uniformă.
+
+	\paragraph{CS.} Fie $x \in [0,1]$ fixat.
+	\[
+	\lim_{n \to \infty} f_n(x) = \lim_{n \to \infty} \left( x^{2n} - x^n \right) =
+	\begin{cases}
+		0 - 0 = 0, & x \in [0,1) \\
+		1 - 1 = 0, & x = 1
+	\end{cases}
+	= 0.
+	\]
+	Fie $f : [0,1] \to \mathbb{R}$, $f(x) = 0$ $\implies f_n \sconv{[0,1]} f$.
+
+	\paragraph{CU.} $f$ este continuă, deci studiem supremumul (Cazul 2).
+
+	\textbf{Pas 1:}
+	\[
+	\sup_{x \in [0,1]} \abs{f_n(x) - f(x)} = \sup_{x \in [0,1]} \abs{x^{2n} - x^n - 0} = \sup_{x \in [0,1]} \abs{x^{2n} - x^n}. \qquad \cerc{1}
+	\]
+
+	\textbf{Pas 2:} Notăm $g_n(x) = \abs{x^{2n} - x^n}$, $g_n : [0,1] \to \mathbb{R}$.
+
+	\textbf{Pas 3: Explicităm modulul.} Pentru $x \in [0,1]$:
+	\[
+	x \le 1 \;\big|^{\,n} \implies x^n \le 1 \;\big|\cdot x^n \implies x^{2n} \le x^n \implies x^{2n} - x^n \le 0,
+	\]
+	deci
+	\[
+	\abs{x^{2n} - x^n} = -\left(x^{2n} - x^n\right) = x^n - x^{2n} \implies g_n(x) = x^n - x^{2n}.
+	\]
+
+	\textbf{Pas 4: Tabelul de variație.}
+	\[
+	g_n'(x) = n x^{n-1} - 2n x^{2n-1} = n x^{n-1} \left(1 - 2x^n\right).
+	\]
+	\[
+	g_n'(x) = 0 \iff n x^{n-1} \left(1 - 2x^n\right) = 0 \iff x_1 = 0 \;\text{ sau }\; 1 - 2x^n = 0 \iff x^n = \frac{1}{2} \iff x_2 = \sqrt[n]{\frac{1}{2}}.
+	\]
+	Semnul lui $1 - 2x^n$:
+	\begin{itemize}
+		\item dacă $x < \sqrt[n]{\tfrac12}$, atunci $x^n < \tfrac12 \implies 2x^n < 1 \implies 1 - 2x^n > 0$;
+		\item dacă $x > \sqrt[n]{\tfrac12}$, atunci $x^n > \tfrac12 \implies 1 - 2x^n < 0$.
+	\end{itemize}
+	\[
+	\begin{array}{c|ccccc}
+		x & 0 & & \sqrt[n]{\frac12} & & 1 \\ \hline
+		g_n'(x) & 0 & + \; + & 0 & - \; - & \\ \hline
+		g_n(x) & 0 & \nearrow & \frac14 & \searrow & 0
+	\end{array}
+	\]
+	unde
+	\[
+	g_n\!\left(\sqrt[n]{\tfrac12}\right) = \left(\sqrt[n]{\tfrac12}\right)^{n} - \left(\sqrt[n]{\tfrac12}\right)^{2n} = \frac12 - \frac14 = \frac14.
+	\]
+	Revenind în \cerc{1}:
+	\[
+	\sup_{x \in [0,1]} \abs{x^{2n} - x^n} = \frac14 \xrightarrow{n} \frac14 \neq 0 \implies f_n \nuconv{[0,1]} f.
+	\]
+
+	\paragraph{Variantă cu Metoda \cerc{2} (minorare).} Alegem $x_n = \dfrac{1}{\sqrt[n]{2}} \in [0,1]$, deci $x_n^n = \dfrac12$:
+	\[
+	\sup_{x \in [0,1]} \abs{x^{2n} - x^n} \ge x_n^n - x_n^{2n} = \frac12 - \frac14 = \frac14 \xrightarrow{n} \frac14 \neq 0 \implies f_n \nuconv{[0,1]} f.
+	\]
+
+	\textit{Observație: aici $f$ este continuă, dar convergența tot nu e uniformă -- de aceea în Cazul 2 trebuie mereu calculat supremumul.}
+
+	\section{Exemplul 2}
+
+	Fie $f_n : [0, +\infty) \to \mathbb{R}$, $f_n(x) = \dfrac{nx^2 + 1}{nx + 2}$. Să se studieze CS / CU pe $[0, 3]$ și pe $[3, +\infty)$.
+
+	\paragraph{CS.} Fie $x \ge 0$ fixat.
+	\begin{itemize}
+		\item Pentru $x > 0$:
+		\[
+		\lim_{n \to \infty} \frac{nx^2 + 1}{nx + 2} = \lim_{n \to \infty} \frac{n\left(x^2 + \frac1n\right)}{n\left(x + \frac2n\right)} = \frac{x^2}{x} = x.
+		\]
+		\item Pentru $x = 0$: $f_n(0) = \dfrac{1}{2} \xrightarrow{n} \dfrac12$.
+	\end{itemize}
+	Fie
+	\[
+	f(x) =
+	\begin{cases}
+		x, & x > 0 \\[1mm]
+		\dfrac12, & x = 0
+	\end{cases}
+	\implies f_n \sconv{[0,+\infty)} f.
+	\]
+
+	\subsection*{Pe $[0, 3]$}
+
+	\paragraph{CU.} $f_n$ sunt continue pe $[0,3]$, dar $\displaystyle \lim_{x \searrow 0} f(x) = 0 \neq \frac12 = f(0)$, deci $f$ \textbf{nu} este continuă în $0$. Din Consecința teoremei de transport:
+	\[
+	\left.
+	\begin{array}{l}
+		f_n \text{ este continuă} \\
+		f \text{ nu este continuă}
+	\end{array}
+	\right\}
+	\implies f_n \nuconv{[0,3]} f.
+	\]
+
+	\subsection*{Pe $[3, +\infty)$}
+
+	\paragraph{CS.} Pentru $x \ge 3$, ca mai sus, $\displaystyle \lim_{n \to \infty} f_n(x) = x$. Deci $f(x) = x \implies f_n \sconv{[3,+\infty)} f$.
+
+	\paragraph{CU.} $f$ este continuă, deci studiem
+	\[
+	\sup_{x \in [3, +\infty)} \abs{f_n(x) - f(x)}.
+	\]
+
+	\textbf{Pas 2:} Notăm $g_n : [3, +\infty) \to \mathbb{R}$,
+	\[
+	g_n(x) = \abs{\frac{nx^2 + 1}{nx + 2} - x} = \abs{\frac{nx^2 + 1 - nx^2 - 2x}{nx + 2}} = \abs{\frac{1 - 2x}{nx + 2}}.
+	\]
+
+	\textbf{Pas 3: Explicităm modulul.} Pentru $x \ge 3$ avem $1 - 2x < 0$ și $nx + 2 > 0$, deci
+	\[
+	g_n(x) = \frac{2x - 1}{nx + 2}.
+	\]
+
+	\textbf{Pas 4: Tabelul de variație.}
+	\[
+	g_n'(x) = \frac{2(nx + 2) - (2x - 1) \cdot n}{(nx + 2)^2} = \frac{2nx + 4 - 2nx + n}{(nx + 2)^2} = \frac{n + 4}{(nx+2)^2}.
+	\]
+	$g_n'(x) = 0 \iff n + 4 = 0 \iff n = -4$, imposibil. Deci $g_n'(x) > 0$, $\forall\, x \ge 3$:
+	\[
+	\begin{array}{c|ccc}
+		x & 3 & & +\infty \\ \hline
+		g_n'(x) & & + \; + \; + & \\ \hline
+		g_n(x) & \frac{5}{3n+2} & \nearrow & \frac{2}{n}
+	\end{array}
+	\]
+	$g_n$ este crescătoare, deci supremumul este limita la capătul din dreapta:
+	\[
+	\sup_{x \ge 3} g_n(x) = \lim_{x \to \infty} g_n(x) = \lim_{x \to \infty} \frac{2x - 1}{nx + 2} = \frac{2}{n}.
+	\]
+	\[
+	\lim_{n \to \infty} \sup_{x \ge 3} g_n(x) = \lim_{n \to \infty} \frac{2}{n} = 0 \implies f_n \uconv{[3, +\infty)} f.
+	\]
+
+	\paragraph{Variantă cu Metoda \cerc{2} (majorare).}
+	\[
+	0 \le \sup_{x \ge 3} \frac{2x - 1}{nx + 2} \le \sup_{x \ge 3} \frac{2x}{nx} = \frac{2}{n} \xrightarrow{n} 0 \implies f_n \uconv{[3, +\infty)} f.
+	\]
+
+	\section{Exemplul 3}
+
+	Fie $f_n(x) = x^n$. Să se studieze CS / CU:
+	\begin{enumerate}[label=\alph*)]
+		\item pe $[0, 1]$;
+		\item pe $[0, a)$, cu $a \in (0, 1)$.
+	\end{enumerate}
+
+	\paragraph{Observație preliminară (pe $[0, +\infty)$).} Pentru $x \ge 0$ fixat,
+	\[
+	\lim_{n \to \infty} x^n =
+	\begin{cases}
+		0, & x \in [0, 1) \\
+		1, & x = 1 \\
+		+\infty, & x > 1
+	\end{cases}
+	\]
+	Pentru $x > 1$ limita este infinită, deci $(f_n)_n$ \textbf{nu} converge simplu pe $[0, +\infty)$. De aceea studiem convergența doar pe submulțimi ale lui $[0, 1]$.
+
+	\paragraph{a) Pe $[0,1]$.}
+	\textbf{CS.} Din observația de mai sus, fie
+	\[
+	f : [0,1] \to \mathbb{R}, \quad f(x) =
+	\begin{cases}
+		0, & x \in [0,1) \\
+		1, & x = 1
+	\end{cases}
+	\implies f_n \sconv{[0,1]} f.
+	\]
+	\textbf{CU.} $f_n$ sunt continue pe $[0,1]$, dar $\displaystyle \lim_{x \nearrow 1} f(x) = 0 \neq 1 = f(1)$, deci $f$ nu este continuă $\implies f_n \nuconv{[0,1]} f$.
+
+	\paragraph{b) Pe $[0, a)$, $a \in (0,1)$.}
+	\textbf{CS.}
+	\[
+	\lim_{n \to \infty} f_n(x) = \lim_{n \to \infty} x^n = 0, \quad \forall\, x \in [0, a).
+	\]
+	Fie $f : [0, a) \to \mathbb{R}$, $f(x) = 0$ $\implies f_n \sconv{[0,a)} f$.
+
+	\textbf{CU.} $f$ este continuă, deci studiem
+	\[
+	\sup_{x \in [0, a)} \abs{f_n(x) - f(x)} = \sup_{x \in [0,a)} \abs{x^n}.
+	\]
+	Notăm $g_n(x) = \abs{x^n}$. Cum $x \ge 0$, avem $g_n(x) = x^n$.
+	\[
+	g_n'(x) = n x^{n-1} \ge 0, \; \forall\, x \in [0, a) \implies g_n \text{ crescătoare} \implies \sup_{x \in [0,a)} g_n(x) = \lim_{x \to a} g_n(x) = a^n.
+	\]
+	Cum $a \in (0,1)$, $\displaystyle \lim_{n \to \infty} a^n = 0$, deci
+	\[
+	\lim_{n \to \infty} \sup_{x \in [0,a)} \abs{f_n(x) - f(x)} = 0 \implies f_n \uconv{[0,a)} f.
+	\]
+
+	\textit{Observație: pe $[0,1]$ convergența nu e uniformă, dar dacă ne ``ferim'' de capătul $x = 1$ (lucrăm pe $[0, a)$ cu $a < 1$), devine uniformă.}
+
+	\section{Exemplul 4}
+
+	Fie $f_n : (0, +\infty) \to \mathbb{R}$, $f_n(x) = \dfrac{x}{nx + 1}$. Să se studieze CS / CU.
+
+	\paragraph{CS.} Fie $x > 0$ fixat.
+	\[
+	\lim_{n \to \infty} f_n(x) = \lim_{n \to \infty} \frac{x}{nx + 1} = 0.
+	\]
+	Fie $f : (0, +\infty) \to \mathbb{R}$, $f(x) = 0$ $\implies f_n \sconv{(0,+\infty)} f$.
+
+	\paragraph{CU.} $f$ este continuă, deci studiem
+	\[
+	\sup_{x \in (0, +\infty)} \abs{f_n(x) - f(x)} = \sup_{x \in (0,+\infty)} g_n(x).
+	\]
+	Notăm $g_n : (0, +\infty) \to \mathbb{R}$, $g_n(x) = \abs{\dfrac{x}{nx + 1}} = \dfrac{x}{nx + 1}$, pentru că $x \in (0, +\infty) \implies \dfrac{x}{nx+1} > 0$.
+	\[
+	g_n'(x) = \frac{(nx + 1) - nx}{(nx+1)^2} = \frac{1}{(nx + 1)^2} > 0, \quad \forall\, x \in (0, +\infty).
+	\]
+	\[
+	\begin{array}{c|ccc}
+		x & 0 & & +\infty \\ \hline
+		g_n'(x) & & + \; + \; + & \\ \hline
+		g_n(x) & 0 & \nearrow & \frac{1}{n}
+	\end{array}
+	\]
+	\[
+	\sup_{x > 0} g_n(x) = \lim_{x \to \infty} \frac{x}{nx + 1} = \frac{1}{n}, \qquad \lim_{n \to \infty} \frac1n = 0 \implies f_n \uconv{(0,+\infty)} f.
+	\]
+
+	%=====================================================================
+	\chapter{Probleme Propuse}
+	%=====================================================================
+
+	\textbf{Să se studieze convergența simplă și convergența uniformă a următoarelor șiruri de funcții pe mulțimile indicate:}
+
+	\begin{enumerate}[label=\textbf{\arabic*.}]
+		\item $f_n(x) = x^n$, \quad pe $[0, 1)$. \textit{(Comparați cu Exemplul 3: aici $f$ e continuă.)}
+		\item $f_n(x) = \dfrac{x}{1 + nx}$, \quad pe $[0, +\infty)$. \textit{(Comparați cu Exemplul 4.)}
+		\item $f_n(x) = \dfrac{\sin(nx)}{n}$, \quad pe $\mathbb{R}$.
+		\item $f_n(x) = \sqrt{x^2 + \dfrac{1}{n^2}}$, \quad pe $\mathbb{R}$.
+		\item $f_n(x) = \dfrac{nx + 1}{n + x}$, \quad pe $[0, 1]$.
+		\item $f_n(x) = \dfrac{x^n}{1 + x^n}$, \quad pe $[0, 1]$; \quad pe $\left[0, \tfrac12\right]$.
+		\item $f_n(x) = \cos^n x$, \quad pe $\left[0, \tfrac{\pi}{2}\right]$.
+		\item $f_n(x) = e^{-nx^2}$, \quad pe $\mathbb{R}$; \quad pe $[a, +\infty)$, cu $a > 0$.
+		\item $f_n(x) = \dfrac{nx}{1 + n^2 x^2}$, \quad pe $[0, 1]$; \quad pe $[a, +\infty)$, cu $a > 0$.
+		\item $f_n(x) = n x e^{-nx}$, \quad pe $[0, +\infty)$.
+		\item $f_n(x) = x e^{-nx}$, \quad pe $[0, +\infty)$.
+		\item $f_n(x) = x^n - x^{n+1}$, \quad pe $[0, 1]$.
+		\item $f_n(x) = n x (1 - x)^n$, \quad pe $[0, 1]$.
+		\item $f_n(x) = \arctan(nx)$, \quad pe $(0, +\infty)$; \quad pe $[a, +\infty)$, cu $a > 0$.
+		\item $f_n(x) = \dfrac{1}{1 + (x - n)^2}$, \quad pe $\mathbb{R}$; \quad pe $[a, b]$, cu $a < b$.
+		\item $f_n(x) = \ln\left(1 + \dfrac{x}{n}\right)$, \quad pe $[0, 1]$; \quad pe $[0, +\infty)$.
+		\item $f_n(x) = \dfrac{nx^2 + 1}{nx + 2}$, \quad pe $[1, +\infty)$. \textit{(Continuarea Exemplului 2.)}
+	\end{enumerate}
+
+\end{document}
