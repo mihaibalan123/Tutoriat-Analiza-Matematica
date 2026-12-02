@@ -1,0 +1,389 @@
+\documentclass[12pt, a4paper]{report}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[romanian]{babel}
+\usepackage{indentfirst}
+
+\usepackage{csquotes}
+\DeclareQuoteStyle{romanian}
+{\quotedblbase}
+{\textquotedblright}
+{\guillemotleft}
+{\guillemotright}
+
+\usepackage{setspace}
+\onehalfspacing
+
+\usepackage[margin=2.5cm]{geometry}
+
+\usepackage{graphicx}
+
+\usepackage[
+colorlinks,
+linkcolor={black},
+menucolor={black},
+citecolor={black},
+urlcolor={blue}
+]{hyperref}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{enumitem}
+
+\DeclarePairedDelimiter\abs{\lvert}{\rvert}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\cerc}[1]{\textcircled{\scriptsize #1}}
+
+\usepackage{fancyhdr}
+
+\title{Analiză Matematică -- Tutoriat V\\ Serii de Funcții}
+\author{Ristea Octavian-Cristian \and Bălan Mihai}
+
+\begin{document}
+
+	\begin{titlepage}
+		\centering
+		\vspace*{2cm}
+		{\Huge \bfseries Analiză Matematică \par}
+		\vspace{1cm}
+		{\Large \bfseries Tutoriat V: Serii de Funcții \par}
+		\vspace{0.5cm}
+		{\large Polinomul Taylor, restul Taylor și seria Taylor \par}
+		\vfill
+		{\Large \textbf{Autori:} \\ Ristea Octavian-Cristian \\ Bălan Mihai \par}
+		\vspace{1.5cm}
+		{\large Universitatea din București \par}
+		{\large Facultatea de Matematică și Informatică \par}
+		\vspace{2cm}
+	\end{titlepage}
+
+	\fancypagestyle{main}{
+		\fancyhf{}
+		\renewcommand\headrulewidth{0.4pt}
+		\fancyhead[L]{\small Analiză Matematică -- Tutoriat V}
+		\fancyhead[R]{\small Serii de Funcții}
+		\fancyfoot[C]{\thepage}
+	}
+
+	\cleardoublepage
+	\tableofcontents
+	\cleardoublepage
+
+	\pagestyle{main}
+
+	\chapter{Polinomul Taylor și Restul Taylor}
+
+	Fie $f : I \subseteq \R \to \R$, $a \in I$ și $f$ derivabilă de $n$ ori în $a$.
+
+	\section{Polinomul Taylor}
+
+	Se numește \textbf{polinomul Taylor de gradul $n$, în jurul lui $a$, asociat funcției $f$}:
+	\[
+	T_n(x, a) = f(a) + \frac{f'(a)}{1!}(x - a) + \frac{f''(a)}{2!}(x - a)^2 + \dots + \frac{f^{(n)}(a)}{n!}(x - a)^n = \sum_{k=0}^{n} \frac{f^{(k)}(a)}{k!}(x - a)^k.
+	\]
+
+	\section{Restul Taylor}
+
+	Se numește \textbf{restul Taylor de ordin $n$} asociat funcției $f$ și punctului $a$:
+	\[
+	R_n(x, a) = f(x) - T_n(x, a).
+	\]
+
+	\paragraph{Forma Taylor.}
+	\[
+	f(x) = T_n(x, a) + R_n(x, a).
+	\]
+
+	\paragraph{Forma Lagrange a restului.} Dacă $f$ este derivabilă de $n+1$ ori, atunci
+	\[
+	R_n(x, a) = \frac{f^{(n+1)}(\xi)}{(n+1)!}(x - a)^{n+1}, \qquad \text{cu } \xi \text{ situat între } x \text{ și } a.
+	\]
+
+	\chapter{Seria Taylor și Seria Maclaurin}
+
+	\section{Seria Taylor}
+
+	\textbf{Seria Taylor} asociată unei funcții $f : I \to \R$, indefinit derivabilă în $a \in I$, este
+	\[
+	\sum_{n \ge 0} \frac{f^{(n)}(a)}{n!}(x - a)^n.
+	\]
+	Fie $A_x$ mulțimea de convergență a seriei Taylor. Dacă $x \in A_x \cap I$ și
+	\[
+	\lim_{n \to \infty} R_n(x, a) = 0,
+	\]
+	atunci
+	\[
+	f(x) = \sum_{n \ge 0} \frac{f^{(n)}(a)}{n!}(x - a)^n.
+	\]
+
+	\section{Seria Maclaurin}
+
+	\textbf{Seria Maclaurin} a unei funcții este seria Taylor în jurul punctului $a = 0$:
+	\[
+	f(x) = \sum_{n \ge 0} \frac{f^{(n)}(0)}{n!} \, x^n.
+	\]
+
+	\section{Dezvoltări Remarcabile}
+
+	\paragraph{$f(x) = e^x$, $f : \R \to \R$.}
+	\[
+	\left.
+	\begin{array}{l}
+		f'(x) = e^x \\
+		f''(x) = e^x \\
+		\;\vdots \\
+		f^{(n)}(x) = e^x
+	\end{array}
+	\right\}
+	\implies f^{(n)}(0) = 1, \; \forall\, n \in \mathbb{N}
+	\implies
+	\boxed{e^x = \sum_{n \ge 0} \frac{x^n}{n!} = 1 + x + \frac{x^2}{2!} + \frac{x^3}{3!} + \dots}
+	\]
+
+	\paragraph{$f(x) = \sin x$, $f : \R \to \R$.}
+	\[
+	\begin{array}{ll}
+		f'(x) = \cos x, & f'(0) = 1 \\
+		f''(x) = -\sin x, & f''(0) = 0 \\
+		f'''(x) = -\cos x, & f'''(0) = -1 \\
+		f^{(4)}(x) = \sin x, & f^{(4)}(0) = 0 \\
+		\;\vdots &
+	\end{array}
+	\implies
+	f^{(n)}(0) =
+	\begin{cases}
+		0, & n = 2k \\
+		(-1)^k, & n = 2k + 1
+	\end{cases}
+	\]
+	Rămân doar termenii cu putere impară:
+	\[
+	\boxed{\sin x = \sum_{n \ge 0} \frac{(-1)^n}{(2n+1)!} \, x^{2n+1} = x - \frac{x^3}{3!} + \frac{x^5}{5!} - \dots}
+	\]
+
+	\paragraph{$f(x) = \cos x$, $f : \R \to \R$.} Analog, rămân doar termenii cu putere pară:
+	\[
+	\boxed{\cos x = \sum_{n \ge 0} \frac{(-1)^n}{(2n)!} \, x^{2n} = 1 - \frac{x^2}{2!} + \frac{x^4}{4!} - \dots}
+	\]
+
+	Toate cele trei dezvoltări au loc pentru orice $x \in \R$.
+
+	\chapter{Cum Rezolvăm un Exercițiu}
+
+	\section{Calculul lui $T_n(x, a)$}
+
+	Calculăm derivatele $f'(x), f''(x), \dots, f^{(n)}(x)$, le evaluăm în $a$ și înlocuim în formula polinomului Taylor. Atenție: $T_n$ are $n+1$ termeni (de la puterea $0$ până la puterea $n$).
+
+	\section{Demonstrarea unei Dezvoltări în Serie}
+
+	Pentru a arăta că $f(x) = \sum_{n \ge 0} \frac{f^{(n)}(a)}{n!}(x - a)^n$ pe o mulțime:
+	\begin{enumerate}[label=\textbf{Pas \arabic*:}, leftmargin=*, align=left]
+		\item Arătăm că seria Taylor a lui $f$ este cea din enunț (calculăm $f^{(n)}(a)$).
+		\item Aflăm raza de convergență și mulțimea de convergență a seriei.
+		\item Demonstrăm că $\displaystyle \lim_{n \to \infty} R_n(x, a) = 0$ (cu forma Lagrange a restului).
+	\end{enumerate}
+
+	\section{Aproximarea cu $k$ Zecimale Exacte}
+
+	Vrem o valoare de forma $0{,}abc\ldots$ cu $k$ zecimale exacte. Scriem numărul ca $f(x)$ pentru o funcție cu dezvoltare cunoscută și căutăm cel mai mic $n$ pentru care
+	\[
+	\abs{R_n(x, a)} < 10^{-(k+1)}.
+	\]
+	Apoi calculăm $T_n(x, a)$, care aproximează valoarea cu eroarea dorită.
+
+	\section{Dezvoltare prin Substituție}
+
+	Dacă $g(x) = f\big(u(x)\big)$ și știm dezvoltarea lui $f$, nu mai calculăm derivatele lui $g$ (devin repede complicate), ci înlocuim $x$ cu $u(x)$ în dezvoltarea lui $f$.
+
+	\section{Suma unei Serii Numerice}
+
+	Recunoaștem în serie o dezvoltare cunoscută, evaluată într-un punct (de exemplu $x = 1$). Dacă apar factori $n$, $n^2$, \ldots, derivăm (termen cu termen) dezvoltarea cunoscută și, eventual, înmulțim cu $x$.
+
+	\chapter{Exemple Rezolvate}
+
+	\section{Exemplul 1}
+
+	Fie $f : \R \to \R$, $f(x) = \sin(2x)$. Calculați $T_3(x, 0)$.
+
+	\paragraph{Derivatele.}
+	\[
+	\begin{array}{ll}
+		f(x) = \sin(2x), & f(0) = 0 \\
+		f'(x) = \cos(2x) \cdot (2x)' = 2\cos(2x), & f'(0) = 2 \\
+		f''(x) = -4\sin(2x), & f''(0) = 0 \\
+		f'''(x) = -8\cos(2x), & f'''(0) = -8
+	\end{array}
+	\]
+
+	\paragraph{Polinomul.}
+	\begin{align*}
+		T_3(x, 0) &= f(0) + f'(0)(x - 0) + \frac{f''(0)}{2!}(x - 0)^2 + \frac{f'''(0)}{3!}(x - 0)^3 \\
+		&= 0 + 2x + 0 - \frac{8}{6}x^3 \\
+		&= 2x - \frac{4}{3}x^3.
+	\end{align*}
+
+	\textit{Verificare: din $\sin y = y - \frac{y^3}{3!} + \dots$ cu $y = 2x$ obținem $\sin(2x) = 2x - \frac{8x^3}{6} + \dots$, același rezultat.}
+
+	\section{Exemplul 2}
+
+	Fie $f : \R \to \R$, $f(x) = x^2 - 2x + 5$. Calculați $T_3(x, 1)$ și $T_3(x, 2)$.
+
+	\paragraph{Derivatele.} $f'(x) = 2x - 2$, \; $f''(x) = 2$, \; $f'''(x) = 0$.
+
+	\paragraph{$T_3(x, 1)$.} $f(1) = 4$, $f'(1) = 0$, $f''(1) = 2$, $f'''(1) = 0$:
+	\[
+	T_3(x, 1) = 4 + 0 + \frac{2}{2!}(x - 1)^2 + 0 = 4 + (x - 1)^2 = 4 + x^2 - 2x + 1 = x^2 - 2x + 5.
+	\]
+
+	\paragraph{$T_3(x, 2)$.} $f(2) = 5$, $f'(2) = 2$, $f''(2) = 2$, $f'''(2) = 0$:
+	\begin{align*}
+		T_3(x, 2) &= f(2) + f'(2)(x - 2) + \frac{f''(2)}{2!}(x - 2)^2 \\
+		&= 5 + 2(x - 2) + \frac{2}{2!}(x - 2)^2 \\
+		&= 5 + 2x - 4 + x^2 - 4x + 4 = x^2 - 2x + 5.
+	\end{align*}
+
+	\textit{Observație: pentru un polinom de grad $2$, orice polinom Taylor de grad $n \ge 2$ (în jurul oricărui punct) este chiar polinomul inițial, deci $R_n(x, a) = 0$.}
+
+	\section{Exemplul 3}
+
+	Fie $f : \R \to \R$, $f(x) = e^x$.
+
+	\subsection*{a) Calculați $T_2(x, 1)$.}
+
+	$f^{(n)}(x) = e^x$, deci $f(1) = f'(1) = f''(1) = e$:
+	\[
+	T_2(x, 1) = f(1) + f'(1)(x - 1) + \frac{f''(1)}{2!}(x - 1)^2 = e + e(x - 1) + \frac{e}{2}(x - 1)^2 = ex + \frac{e}{2}(x - 1)^2.
+	\]
+
+	\subsection*{b) Demonstrați că $e^x = \sum_{n \ge 0} \frac{x^n}{n!}$, $\forall\, x \in \R$.}
+
+	\textbf{Pas 1:} Seria Taylor a lui $e^x$ în jurul lui $0$ este $\sum_{n \ge 0} \frac{x^n}{n!}$ (am arătat în secțiunea 2.3: $f^{(n)}(0) = 1$).
+
+	\textbf{Pas 2:} Raza de convergență. Avem $a_n = \frac{1}{n!}$:
+	\[
+	\rho = \lim_{n \to \infty} \frac{\abs{a_{n+1}}}{\abs{a_n}} = \lim_{n \to \infty} \frac{1}{(n+1)!} \cdot \frac{n!}{1} = \lim_{n \to \infty} \frac{1}{n+1} = 0 \implies R = \frac{1}{\rho} = +\infty.
+	\]
+	Deci seria este convergentă $\forall\, x \in \R$, adică mulțimea de convergență este $\R$.
+
+	\textbf{Pas 3:} $\lim_{n \to \infty} R_n(x, 0) = 0$. Din forma Lagrange, cu $\xi$ între $0$ și $x$:
+	\[
+	\abs{R_n(x, 0)} = \frac{e^{\xi}}{(n+1)!} \abs{x}^{n+1} \le e^{\abs{x}} \cdot \frac{\abs{x}^{n+1}}{(n+1)!} \xrightarrow{n \to \infty} 0,
+	\]
+	pentru că $\frac{\abs{x}^{n+1}}{(n+1)!}$ este termenul general al unei serii convergente (Pas 2), deci tinde la $0$. Așadar $e^x = \sum_{n \ge 0} \frac{x^n}{n!}$, $\forall\, x \in \R$.
+
+	\subsection*{c) Calculați $\frac{1}{\sqrt{e}}$ cu 3 zecimale exacte.}
+
+	Vrem $\frac{1}{\sqrt e} = 0{,}abc\ldots$, deci căutăm $n$ astfel încât $\abs{R_n(x, 0)} < 10^{-4}$. Avem
+	\[
+	\frac{1}{\sqrt{e}} = e^{-1/2} = \sum_{n \ge 0} \frac{\left(-\frac12\right)^n}{n!}.
+	\]
+	Restul în forma Lagrange:
+	\[
+	R_n\!\left(-\tfrac12, 0\right) = \frac{f^{(n+1)}(\xi)}{(n+1)!} \left(-\frac12\right)^{n+1}, \qquad \xi \in \left(-\tfrac12, 0\right).
+	\]
+	Cum $-\frac12 < \xi < 0$ și $f^{(n+1)} = e^x$ e crescătoare:
+	\[
+	f^{(n+1)}\!\left(-\tfrac12\right) < f^{(n+1)}(\xi) < f^{(n+1)}(0) = 1 \implies \abs{R_n} < \frac{1}{(n+1)!} \left(\frac12\right)^{n+1}.
+	\]
+	Căutăm primul $n$ pentru care marginea scade sub $10^{-4}$:
+	\[
+	\begin{array}{ll}
+		n = 0: & \dfrac{1}{1!} \cdot \dfrac12 = \dfrac12 > 10^{-4} \\[3mm]
+		n = 1: & \dfrac{1}{2!} \cdot \dfrac14 = \dfrac18 > 10^{-4} \\[3mm]
+		n = 2: & \dfrac{1}{3!} \cdot \dfrac18 = \dfrac{1}{48} > 10^{-4} \\[3mm]
+		n = 3: & \dfrac{1}{4!} \cdot \dfrac{1}{16} = \dfrac{1}{384} > 10^{-4} \\[3mm]
+		n = 4: & \dfrac{1}{5!} \cdot \dfrac{1}{32} = \dfrac{1}{3840} \approx 2{,}6 \cdot 10^{-4} > 10^{-4} \\[3mm]
+		n = 5: & \dfrac{1}{6!} \cdot \dfrac{1}{64} = \dfrac{1}{46080} \approx 2{,}2 \cdot 10^{-5} < 10^{-4}
+	\end{array}
+	\]
+	Deci $n = 5$ este suficient:
+	\begin{align*}
+		T_5\!\left(-\tfrac12, 0\right) &= \frac{\left(-\frac12\right)^0}{0!} + \frac{\left(-\frac12\right)^1}{1!} + \frac{\left(-\frac12\right)^2}{2!} + \frac{\left(-\frac12\right)^3}{3!} + \frac{\left(-\frac12\right)^4}{4!} + \frac{\left(-\frac12\right)^5}{5!} \\
+		&= 1 - \frac12 + \frac18 - \frac{1}{48} + \frac{1}{384} - \frac{1}{3840} \\
+		&= 0{,}60651\ldots
+	\end{align*}
+	Cum eroarea este mai mică decât $2{,}2 \cdot 10^{-5}$, obținem
+	\[
+	\frac{1}{\sqrt{e}} = 0{,}606\ldots
+	\]
+
+	\subsection*{d) Dezvoltați în serie de puteri $g : \R \to \R$, $g(x) = e^{x^3}$.}
+
+	Dacă am încerca direct cu $a = 0$, derivatele se complică repede:
+	\[
+	g'(x) = e^{x^3} \cdot 3x^2, \qquad g''(x) = e^{x^3} \cdot 3x^2 \cdot 3x^2 + e^{x^3} \cdot 6x = e^{x^3}\left(9x^4 + 6x\right), \quad \dots
+	\]
+	De aceea folosim substituția. Din $e^x = \sum_{n \ge 0} \frac{x^n}{n!}$, $\forall\, x \in \R$, înlocuim $x \to x^3$:
+	\[
+	e^{x^3} = \sum_{n \ge 0} \frac{\left(x^3\right)^n}{n!} = \sum_{n \ge 0} \frac{x^{3n}}{n!}, \qquad \forall\, x \in \R.
+	\]
+
+	\subsection*{e) Calculați suma seriei $\sum_{n \ge 0} \frac{1}{n!}$.}
+
+	\[
+	\left.
+	\begin{array}{l}
+		e^x = \displaystyle \sum_{n \ge 0} \frac{x^n}{n!} \\[3mm]
+		\text{alegem } x = 1
+	\end{array}
+	\right\}
+	\implies \sum_{n \ge 0} \frac{1}{n!} = e.
+	\]
+
+	\subsection*{f) Calculați suma seriei $\sum_{n \ge 0} \frac{an^2 + bn + c}{n!}$.}
+
+	\textbf{Pas 1:} Împărțim suma în trei:
+	\[
+	\sum_{n \ge 0} \frac{an^2 + bn + c}{n!} = a \sum_{n \ge 0} \frac{n^2}{n!} + b \sum_{n \ge 0} \frac{n}{n!} + c \sum_{n \ge 0} \frac{1}{n!}.
+	\]
+	Ultima sumă este $e$ (punctul e). Pentru celelalte două pornim de la $e^x = \sum_{n \ge 0} \frac{x^n}{n!}$ și derivăm termen cu termen (permis pe intervalul de convergență, aici $\R$).
+
+	\textbf{I. Calculăm $\sum_{n \ge 0} \frac{n}{n!}$.} Derivăm după $x$:
+	\[
+	e^x = \sum_{n \ge 0} \frac{n}{n!} \, x^{n-1}.
+	\]
+	Dacă $x = 1$: \; $\displaystyle e = \sum_{n \ge 0} \frac{n}{n!}$.
+
+	\textbf{II. Calculăm $\sum_{n \ge 0} \frac{n^2}{n!}$.} Pornim de la derivata 1 și înmulțim cu $x$:
+	\[
+	e^x = \sum_{n \ge 0} \frac{n}{n!} \, x^{n-1} \;\Big|\cdot x \implies x e^x = \sum_{n \ge 0} \frac{n}{n!} \, x^{n}.
+	\]
+	Derivăm a doua oară (după $x$):
+	\[
+	x e^x + e^x = \sum_{n \ge 0} \frac{n^2}{n!} \, x^{n-1}.
+	\]
+	Dacă $x = 1$: \; $\displaystyle 2e = \sum_{n \ge 0} \frac{n^2}{n!}$.
+
+	\textbf{Rezultat:}
+	\[
+	\sum_{n \ge 0} \frac{an^2 + bn + c}{n!} = a \cdot 2e + b \cdot e + c \cdot e = e\,(2a + b + c).
+	\]
+
+	\chapter{Probleme Propuse}
+
+	\begin{enumerate}[label=\textbf{\arabic*.}]
+		\item Fie $f : \R \to \R$, $f(x) = \sin x$.
+		\begin{enumerate}[label=\alph*)]
+			\item Calculați $T_2(x, 2)$.
+			\item Demonstrați că $\displaystyle \sin x = \sum_{n \ge 0} (-1)^n \frac{x^{2n+1}}{(2n+1)!}$, $\forall\, x \in \R$.
+			\item Calculați valoarea $\sin(0{,}1)$ cu 3 zecimale exacte.
+			\item Dezvoltați în serie de puteri $g : \R \to \R$, $g(x) = \sin\left(x^2\right)$.
+		\end{enumerate}
+		\item Fie $f : \R \to \R$, $f(x) = \cos x$.
+		\begin{enumerate}[label=\alph*)]
+			\item Calculați $T_4(x, 0)$.
+			\item Calculați $T_2(x, \pi)$.
+			\item Dezvoltați în serie de puteri $g : \R \to \R$, $g(x) = \cos(3x)$.
+		\end{enumerate}
+		\item Fie $f : \R \to \R$, $f(x) = e^{-x}$.
+		\begin{enumerate}[label=\alph*)]
+			\item Calculați $T_3(x, 0)$.
+			\item Dezvoltați în serie de puteri $g : \R \to \R$, $g(x) = e^{-x^2}$.
+			\item Calculați suma seriei $\displaystyle \sum_{n \ge 0} \frac{n + 1}{n!}$.
+		\end{enumerate}
+	\end{enumerate}
+
+\end{document}

@@ -35,7 +35,6 @@ urlcolor={blue}
 
 \DeclarePairedDelimiter\abs{\lvert}{\rvert}
 
-% Notatii pentru convergenta simpla / uniforma
 \newcommand{\sconv}[1]{\xrightarrow[{#1}]{\;s\;}}
 \newcommand{\uconv}[1]{\xrightarrow[{#1}]{\;u\;}}
 \newcommand{\nuconv}[1]{\centernot{\xrightarrow[{#1}]{\;u\;}}}
@@ -78,9 +77,7 @@ urlcolor={blue}
 
 	\pagestyle{main}
 
-	%=====================================================================
 	\chapter{Șiruri de Funcții}
-	%=====================================================================
 
 	Fie $(f_n)_{n \ge 0}$ un șir de funcții oarecare, $f_n : A \to \mathbb{R}$, $A \subseteq \mathbb{R}$, și fie $f : A \to \mathbb{R}$. Ne interesează două tipuri de convergență ale șirului $(f_n)_n$ către $f$: \textbf{simplă} (punct cu punct) și \textbf{uniformă}.
 
@@ -141,9 +138,7 @@ urlcolor={blue}
 
 	\textit{Atenție:} dacă $f$ iese continuă, \textbf{nu} putem concluziona nimic din teoremă -- trebuie studiat supremumul cu \cerc{$P_2$}.
 
-	%=====================================================================
 	\chapter{Cum Rezolvăm un Exercițiu}
-	%=====================================================================
 
 	La fiecare exercițiu se cere, de regulă, \textbf{CS / CU}: studiul convergenței simple și al convergenței uniforme pe o mulțime $A$.
 
@@ -204,9 +199,7 @@ urlcolor={blue}
 	\sup_{x \in A} \abs{f_n(x) - f(x)} \ge \abs{f_n(x_n) - f(x_n)} = b_n \xrightarrow{n} b \neq 0 \implies f_n \nuconv{A} f.
 	\]
 
-	%=====================================================================
 	\chapter{Exemple Rezolvate}
-	%=====================================================================
 
 	\section{Exemplul 1}
 
@@ -245,9 +238,10 @@ urlcolor={blue}
 	\[
 	g_n'(x) = n x^{n-1} - 2n x^{2n-1} = n x^{n-1} \left(1 - 2x^n\right).
 	\]
-	\[
-	g_n'(x) = 0 \iff n x^{n-1} \left(1 - 2x^n\right) = 0 \iff x_1 = 0 \;\text{ sau }\; 1 - 2x^n = 0 \iff x^n = \frac{1}{2} \iff x_2 = \sqrt[n]{\frac{1}{2}}.
-	\]
+	\begin{align*}
+		g_n'(x) = 0 &\iff n x^{n-1} \left(1 - 2x^n\right) = 0 \\
+		&\iff x_1 = 0 \;\text{ sau }\; 1 - 2x^n = 0 \iff x^n = \frac{1}{2} \iff x_2 = \sqrt[n]{\frac{1}{2}}.
+	\end{align*}
 	Semnul lui $1 - 2x^n$:
 	\begin{itemize}
 		\item dacă $x < \sqrt[n]{\tfrac12}$, atunci $x^n < \tfrac12 \implies 2x^n < 1 \implies 1 - 2x^n > 0$;
@@ -437,9 +431,7 @@ urlcolor={blue}
 	\sup_{x > 0} g_n(x) = \lim_{x \to \infty} \frac{x}{nx + 1} = \frac{1}{n}, \qquad \lim_{n \to \infty} \frac1n = 0 \implies f_n \uconv{(0,+\infty)} f.
 	\]
 
-	%=====================================================================
 	\chapter{Probleme Propuse}
-	%=====================================================================
 
 	\textbf{Să se studieze convergența simplă și convergența uniformă a următoarelor șiruri de funcții pe mulțimile indicate:}
 

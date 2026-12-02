@@ -61,3 +61,25 @@ Al patrulea tutoriat despre continuitate: vecinătăți, puncte de acumulare și
 - [Sursa LaTeX](TutoriatIV/Tutoriat4AM.tex)
 
 </details>
+
+
+<details>
+<summary><h2>Tutoriat #5 - 27.11.2026</h2></summary>
+
+### Descriere
+Al cincilea tutoriat despre seriile de funcții: polinomul Taylor, restul Taylor (forma Taylor și forma Lagrange), seria Taylor și seria Maclaurin, cu dezvoltările remarcabile pentru $e^x$, $\sin x$ și $\cos x$. Am inclus toate exemplele rezolvate la tablă (calculul lui $T_n$, demonstrarea dezvoltării lui $e^x$, aproximarea lui $\frac{1}{\sqrt{e}}$ cu 3 zecimale exacte, dezvoltare prin substituție și sume de serii), iar la final găsiți o listă de probleme propuse.
+
+### Fișier .pdf + Sursă
+- [Tutoriat V (PDF)](TutoriatV/Tutoriat5AM.pdf)
+- [Sursa LaTeX](TutoriatV/Tutoriat5AM.tex)
+
+</details>
+
+
+<details>
+<summary><h2>Tutoriat #6(WIP) - 04.12.2026</h2></summary>
+
+### Descriere
+Notă: momentan e WIP, materialele vor fi încărcate în curând.
+
+</details>
