@@ -1,0 +1,360 @@
+\documentclass[12pt, a4paper]{report}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[romanian]{babel}
+\usepackage{indentfirst}
+
+\usepackage{csquotes}
+\DeclareQuoteStyle{romanian}
+{\quotedblbase}
+{\textquotedblright}
+{\guillemotleft}
+{\guillemotright}
+
+\usepackage{setspace}
+\onehalfspacing
+
+\usepackage[margin=2.5cm]{geometry}
+
+\usepackage{graphicx}
+
+\usepackage[
+colorlinks,
+linkcolor={black},
+menucolor={black},
+citecolor={black},
+urlcolor={blue}
+]{hyperref}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{enumitem}
+
+\DeclarePairedDelimiter\abs{\lvert}{\rvert}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\V}{\mathcal{V}}
+\newcommand{\inter}[1]{\mathring{#1}}
+\newcommand{\Fr}{\operatorname{Fr}}
+
+\usepackage{fancyhdr}
+
+\title{Analiză Matematică -- Tutoriat VI\\ Topologie pe $\mathbb{R}$}
+\author{Ristea Octavian-Cristian \and Bălan Mihai}
+
+\begin{document}
+
+	\begin{titlepage}
+		\centering
+		\vspace*{2cm}
+		{\Huge \bfseries Analiză Matematică \par}
+		\vspace{1cm}
+		{\Large \bfseries Tutoriat VI: Topologie pe $\mathbb{R}$ \par}
+		\vspace{0.5cm}
+		{\large Mulțimi deschise, închise, interior, aderență și frontieră \par}
+		\vfill
+		{\Large \textbf{Autori:} \\ Ristea Octavian-Cristian \\ Bălan Mihai \par}
+		\vspace{1.5cm}
+		{\large Universitatea din București \par}
+		{\large Facultatea de Matematică și Informatică \par}
+		\vspace{2cm}
+	\end{titlepage}
+
+	\fancypagestyle{main}{
+		\fancyhf{}
+		\renewcommand\headrulewidth{0.4pt}
+		\fancyhead[L]{\small Analiză Matematică -- Tutoriat VI}
+		\fancyhead[R]{\small Topologie pe $\mathbb{R}$}
+		\fancyfoot[C]{\thepage}
+	}
+
+	\cleardoublepage
+	\tableofcontents
+	\cleardoublepage
+
+	\pagestyle{main}
+
+	\chapter{Mulțimi Deschise și Închise}
+
+	\section{Vecinătate}
+
+	Fie $a \in \R$ un punct. O mulțime $V \subseteq \R$ se numește \textbf{vecinătate} a punctului $a$ dacă
+	\[
+	\exists\, r > 0 \text{ astfel încât } (a - r, a + r) \subseteq V.
+	\]
+	Scriem $V \in \V(a)$.
+
+	\section{Mulțime Deschisă}
+
+	O mulțime $A \subseteq \R$ se numește \textbf{deschisă} dacă
+	\[
+	\forall\, a \in A \;\; \exists\, r > 0 \text{ astfel încât } (a - r, a + r) \subseteq A,
+	\]
+	adică $A \in \V(a)$ pentru orice $a \in A$.
+
+	\section{Mulțime Închisă}
+
+	O mulțime $A \subseteq \R$ se numește \textbf{închisă} dacă complementara ei, $C_A = \R \setminus A$, este deschisă.
+
+	\section{Observații}
+
+	\paragraph{Observația 1.} $\R$ și $\emptyset$ sunt \textbf{și} închise, \textbf{și} deschise.
+
+	\paragraph{Observația 2.} Există mulțimi care nu sunt \textbf{nici} închise, \textbf{nici} deschise. De exemplu, $A = (0, 3]$.
+
+	\textit{Reamintim:} pentru $x < y$, distanța de la $x$ la $y$ este $y - x$, iar mijlocul segmentului este $\frac{x + y}{2}$.
+
+	\medskip
+	\textbf{$A$ nu este deschisă.} Presupunem prin absurd că $A$ este deschisă. Atunci pentru $3 \in A$ există $r > 0$ astfel încât $(3 - r, 3 + r) \subseteq A$. Alegem
+	\[
+	x_0 = 3 + \frac{r}{2} \in (3 - r, 3 + r), \quad \text{dar } x_0 > 3 \implies x_0 \notin A.
+	\]
+	Contradicție, deci $A$ nu este deschisă.
+
+	\medskip
+	\textbf{$A$ nu este închisă.} Presupunem prin absurd că $A$ este închisă $\iff C_A = (-\infty, 0] \cup (3, +\infty)$ este deschisă. Atunci pentru $0 \in C_A$ există $r > 0$ astfel încât $(-r, r) \subseteq C_A$. Alegem
+	\[
+	x_0 =
+	\begin{cases}
+		\dfrac{r}{2}, & \text{dacă } r \le 3 \\[2mm]
+		2, & \text{dacă } r > 3
+	\end{cases}
+	\]
+	În ambele cazuri $x_0 \in (-r, r)$ și $x_0 \in (0, 3] = A$, deci $x_0 \notin C_A$. Contradicție, deci $A$ nu este închisă.
+
+	\section{Forma Mulțimilor Deschise din $\R$}
+
+	\paragraph{Intervalul $(a, b)$ este mulțime deschisă.} Fie $x \in (a, b)$. Alegem $r = \min\{x - a,\, b - x\} > 0$. Atunci
+	\[
+	(x - r, x + r) \subseteq (a, b).
+	\]
+
+	\paragraph{Forma mulțimilor deschise din $\R$.} Mulțimile deschise din $\R$ sunt:
+	\[
+	\emptyset, \qquad (a, b), \qquad \bigcup_{i} (a_i, b_i), \qquad \R,
+	\]
+	unde $a$, $a_i$ pot fi și $-\infty$, iar $b$, $b_i$ pot fi și $+\infty$.
+
+	\chapter{Interior, Puncte de Acumulare, Aderență, Frontieră}
+
+	Fie $A \subseteq \R$ nevidă.
+
+	\section{Interiorul unei Mulțimi}
+
+	\textbf{Interiorul} mulțimii $A$ este
+	\[
+	\inter{A} = \big\{ a \in A \;\big|\; \exists\, r > 0 \text{ astfel încât } (a - r, a + r) \subseteq A \big\}.
+	\]
+	$\inter{A}$ este cea mai mare mulțime deschisă inclusă în $A$.
+
+	\paragraph{Proprietăți.}
+	\begin{itemize}
+		\item $\inter{A} \subseteq A$;
+		\item $A$ este deschisă $\iff A = \inter{A}$.
+	\end{itemize}
+
+	\section{Puncte de Acumulare}
+
+	\textbf{Mulțimea derivată} (mulțimea punctelor de acumulare ale lui $A$) este
+	\[
+	A' = \big\{ x \in \R \;\big|\; x \text{ punct de acumulare al lui } A \big\},
+	\]
+	unde $x$ este punct de acumulare dacă
+	\[
+	\forall\, V \in \V(x), \quad \big(V \setminus \{x\}\big) \cap A \neq \emptyset.
+	\]
+
+	\paragraph{Proprietate.}
+	\[
+	\boxed{x \in A' \iff \forall\, V \in \V(x), \; V \cap A \text{ conține o infinitate de elemente.}}
+	\]
+
+	\paragraph{Exemple.}
+	\[
+	\begin{array}{lll}
+		A = (0, 5], & A' = [0, 5]; & \\[1mm]
+		B = [2, 7], & B' = B; & \\[1mm]
+		C = \Z, & C' = \emptyset & \text{(punctele lui } \Z \text{ sunt la distanță cel puțin } 1\text{)}; \\[1mm]
+		D = \Q, & D' = \R & \text{(orice interval conține o infinitate de raționale)}.
+	\end{array}
+	\]
+
+	\section{Aderența unei Mulțimi}
+
+	\textbf{Aderența} (închiderea) mulțimii $A$ este
+	\[
+	\overline{A} = \big\{ x \in \R \;\big|\; x \text{ punct aderent al lui } A \big\},
+	\]
+	unde $x$ este punct aderent dacă
+	\[
+	\forall\, V \in \V(x), \quad V \cap A \neq \emptyset.
+	\]
+
+	\paragraph{Proprietăți.}
+	\begin{itemize}
+		\item $\overline{A} = A \cup A'$;
+		\item $A$ este închisă $\iff A = \overline{A}$.
+	\end{itemize}
+
+	\section{Frontiera unei Mulțimi}
+
+	\textbf{Frontiera} mulțimii $A$ este
+	\[
+	\Fr(A) = \overline{A} \setminus \inter{A}.
+	\]
+
+	\section{Mulțimi Mărginite și Compacte}
+
+	$A$ se numește \textbf{mărginită} dacă
+	\[
+	\exists\, x \in \R, \; r > 0 \text{ astfel încât } A \subseteq (x - r, x + r).
+	\]
+
+	$A$ se numește \textbf{compactă} dacă
+	\[
+	\boxed{A \text{ compactă} \iff A \text{ mărginită și închisă.}}
+	\]
+
+	\section{Densitatea lui $\Q$ și $\R \setminus \Q$}
+
+	$\Q$ și $\R \setminus \Q$ sunt \textbf{dense} în $\R$, adică pentru orice $a, b \in \R$, $a < b$, găsim o infinitate de numere din $\Q$, respectiv din $\R \setminus \Q$, în intervalul $(a, b)$.
+
+	\chapter{Cum Rezolvăm un Exercițiu}
+
+	La exerciții se cere, de regulă: \textit{Determinați $\inter{A}$, $A'$, $\overline{A}$, $\Fr(A)$ și stabiliți dacă $A$ este deschisă, închisă, mărginită, compactă.}
+
+	\begin{enumerate}[label=\textbf{Pas \arabic*:}, leftmargin=*, align=left]
+		\item \textbf{$\inter{A}$.} Desenăm mulțimea pe axă. Punctele ``din interiorul'' intervalelor sunt în $\inter{A}$; arătăm asta alegând $r = \min\{\text{distanțele până la capete}\}$. Capetele, punctele izolate și punctele dintr-o mulțime fără niciun interval (de exemplu finită sau inclusă în $\Q$) \textbf{nu} sunt în $\inter{A}$: presupunem prin absurd că ar fi și găsim un $x_0 \in (x - r, x + r)$ cu $x_0 \notin A$.
+		\item \textbf{$A'$.} Punctele în care ``se strâng'' o infinitate de elemente din $A$. Punctele izolate \textbf{nu} sunt în $A'$; capetele intervalelor \textbf{sunt} (chiar dacă nu aparțin lui $A$).
+		\item \textbf{$\overline{A} = A \cup A'$} și \textbf{$\Fr(A) = \overline{A} \setminus \inter{A}$}.
+		\item \textbf{Concluzii:}
+		\begin{itemize}
+			\item deschisă $\iff A = \inter{A}$;
+			\item închisă $\iff A = \overline{A}$;
+			\item mărginită $\iff$ găsim un interval $(x - r, x + r)$ care conține $A$;
+			\item compactă $\iff$ mărginită și închisă.
+		\end{itemize}
+	\end{enumerate}
+
+	\chapter{Exemple Rezolvate}
+
+	\section{Exemplul 1}
+
+	Fie $A = (-2, 4] \cup \{9\}$. Determinați $\inter{A}$, $A'$, $\overline{A}$, $\Fr(A)$ și stabiliți dacă $A$ este deschisă, închisă, mărginită, compactă.
+
+	\paragraph{Interiorul.} $\inter{A} = (-2, 4)$.
+
+	$(-2, 4)$ este mulțime deschisă: fie $x \in (-2, 4)$; alegem $r = \min\{x + 2,\, 4 - x\}$ $\implies (x - r, x + r) \subseteq (-2, 4)$.
+
+	\textit{Observație:} $(-2, 4]$ și $(-2, 4] \cup \{9\}$ nu sunt mulțimi deschise ($(-2, 4)$ este cea mai mare mulțime deschisă inclusă în $A$).
+
+	\textbf{$(-2, 4]$ nu e mulțime deschisă.} Presupunem că este $\implies$ pentru $4 \in (-2, 4]$ $\exists\, r > 0$ astfel încât $(4 - r, 4 + r) \subseteq A$. Alegem
+	\[
+	x_0 = 4 + \frac{\min\{r, 1\}}{2} \in (4, 4{,}5],
+	\]
+	deci $x_0 \in (4 - r, 4 + r)$, dar $x_0 \notin A$ (nu e în $(-2, 4]$ și nici egal cu $9$). Contradicție.
+
+	La fel, $9 \notin \inter{A}$: orice interval $(9 - r, 9 + r)$ conține $9 + \frac{r}{2} \notin A$.
+
+	\paragraph{Puncte de acumulare.} $A' = [-2, 4]$.
+
+	Observăm că $\forall\, x \in [-2, 4]$, $\forall\, V \in \V(x)$, $V \cap A$ conține o infinitate de elemente. Punctul $9$ este izolat: $(8, 10) \cap A = \{9\}$, deci $9 \notin A'$.
+
+	\paragraph{Aderența și frontiera.}
+	\[
+	\overline{A} = A \cup A' = [-2, 4] \cup \{9\}, \qquad \Fr(A) = \overline{A} \setminus \inter{A} = \{-2, 4, 9\}.
+	\]
+
+	\paragraph{Concluzii.}
+	\begin{itemize}
+		\item $A$ nu e mulțime deschisă ($A \neq \inter{A}$);
+		\item $A$ nu e mulțime închisă ($A \neq \overline{A}$, pentru că $-2 \in \overline{A} \setminus A$);
+		\item $A$ este mărginită: $A \subseteq (-3, 10)$;
+		\item $A$ nu e compactă (e mărginită, dar nu e închisă).
+	\end{itemize}
+
+	\section{Exemplul 2}
+
+	Fie $A = [1, 6) \cap \Q$. Determinați $\inter{A}$, $A'$, $\overline{A}$, $\Fr(A)$ și stabiliți dacă $A$ este deschisă, închisă, mărginită, compactă.
+
+	\paragraph{Interiorul.} $\inter{A} = \emptyset$.
+
+	Presupunem $\inter{A} \neq \emptyset \implies \exists\, x \in \inter{A} \implies \exists\, x \in A$, $\exists\, r > 0$ astfel încât $(x - r, x + r) \subseteq A \subseteq \Q$. Contradicție, pentru că $(x - r, x + r)$ conține o infinitate de numere din $\R \setminus \Q$ (densitate).
+
+	\paragraph{Puncte de acumulare.} $A' = [1, 6]$.
+
+	Observăm că $\forall\, x \in [1, 6]$, $\forall\, V \in \V(x)$, $V \cap A$ conține o infinitate de elemente ($\Q$ e densă în $\R$). Pentru $x \notin [1, 6]$ există o vecinătate a lui $x$ disjunctă de $[1, 6)$, deci $x \notin A'$.
+
+	\paragraph{Aderența și frontiera.}
+	\[
+	\overline{A} = A \cup A' = [1, 6], \qquad \Fr(A) = \overline{A} \setminus \inter{A} = [1, 6].
+	\]
+
+	\paragraph{Concluzii.}
+	\begin{itemize}
+		\item $A$ nu e mulțime deschisă ($A \neq \inter{A} = \emptyset$);
+		\item $A$ nu e mulțime închisă ($A \neq \overline{A}$: de exemplu $\sqrt{2} + 1 \in \overline{A} \setminus A$);
+		\item $A$ este mărginită: $A \subseteq (0, 7)$;
+		\item $A$ nu e compactă.
+	\end{itemize}
+
+	\section{Exemplul 3}
+
+	Fie $A = \left\{ \dfrac{2}{n} \;\middle|\; n \in \N^* \right\} = \left\{ 2, 1, \dfrac23, \dfrac12, \dots \right\}$. Determinați $\inter{A}$, $A'$, $\overline{A}$, $\Fr(A)$ și stabiliți dacă $A$ este deschisă, închisă, mărginită, compactă.
+
+	\paragraph{Interiorul.} $\inter{A} = \emptyset$.
+
+	Presupunem $\inter{A} \neq \emptyset \implies \exists\, x \in \inter{A} \implies \exists\, x \in A$, $\exists\, r > 0$ astfel încât $(x - r, x + r) \subseteq A$. Contradicție: $A \subseteq \Q$, iar orice interval conține numere iraționale.
+
+	\paragraph{Puncte de acumulare.} $A' = \{0\}$.
+
+	Cum $\dfrac{2}{n} \searrow 0$ și $\dfrac{2}{n} \in A$, $\forall\, n \in \N^*$ (șir de termeni distincți), rezultă că $\forall\, V \in \V(0)$, $V \cap A$ conține o infinitate de elemente, deci $0 \in A'$.
+
+	Orice alt punct nu e de acumulare: pentru $x \neq 0$, într-un interval mic în jurul lui $x$ se află cel mult un număr finit de termeni $\frac{2}{n}$.
+
+	\paragraph{Aderența și frontiera.}
+	\[
+	\overline{A} = A \cup A' = A \cup \{0\}, \qquad \Fr(A) = \overline{A} \setminus \inter{A} = A \cup \{0\}.
+	\]
+
+	\paragraph{Concluzii.}
+	\begin{itemize}
+		\item $A$ nu e mulțime deschisă ($A \neq \inter{A}$);
+		\item $A$ nu e mulțime închisă ($A \neq \overline{A}$, pentru că $0 \notin A$);
+		\item $A$ este mărginită: $A \subseteq (-1, 3)$;
+		\item $A$ nu e compactă.
+	\end{itemize}
+
+	\chapter{Probleme Propuse}
+
+	\textbf{Determinați $\inter{A}$, $A'$, $\overline{A}$, $\Fr(A)$ și stabiliți dacă $A$ este mulțime deschisă, închisă, mărginită, compactă:}
+
+	\begin{enumerate}[label=\textbf{\arabic*.}]
+		\item $A = (-3, 1] \cup \{5\}$
+		\item $A = [0, 4) \cup \{-2, 7\}$
+		\item $A = (-1, 2) \cup (2, 5]$
+		\item $A = \{-1, 0, 4\}$
+		\item $A = \Z \cap [-2, 3]$
+		\item $A = [2, 5] \cap \Q$
+		\item $A = (0, 3) \cap (\R \setminus \Q)$
+		\item $A = \left\{ \dfrac{1}{n^2} \;\middle|\; n \in \N^* \right\}$
+		\item $A = \left\{ \dfrac{3}{\sqrt{n}} \;\middle|\; n \in \N^* \right\}$
+		\item $A = [-1, 2] \cup [4, 6]$
+	\end{enumerate}
+
+	\bigskip
+	\noindent\textbf{Demonstrați, folosind definițiile:}
+	\vspace{0.2cm}
+
+	\begin{enumerate}[label=\textbf{\arabic*.}, resume]
+		\item $(a, +\infty)$ este mulțime deschisă, pentru orice $a \in \R$.
+		\item $[a, b]$ este mulțime închisă, pentru orice $a < b$.
+		\item $(-1, 4]$ nu este nici mulțime deschisă, nici mulțime închisă.
+	\end{enumerate}
+
+\end{document}

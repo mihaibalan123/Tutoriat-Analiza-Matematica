@@ -77,9 +77,26 @@ Al cincilea tutoriat despre seriile de funcții: polinomul Taylor, restul Taylor
 
 
 <details>
-<summary><h2>Tutoriat #6(WIP) - 04.12.2026</h2></summary>
+<summary><h2>Tutoriat #6 - 04.12.2026</h2></summary>
 
 ### Descriere
-Notă: momentan e WIP, materialele vor fi încărcate în curând.
+Al șaselea tutoriat despre topologia pe ℝ: vecinătăți, mulțimi deschise și închise, interiorul, punctele de acumulare, aderența și frontiera unei mulțimi, plus mulțimi mărginite și compacte. Găsiți exemple rezolvate pas cu pas, iar la final o listă de probleme propuse.
+
+### Fișier .pdf + Sursă
+- [Tutoriat VI (PDF)](TutoriatVI/Tutoriat6AM.pdf)
+- [Sursa LaTeX](TutoriatVI/Tutoriat6AM.tex)
+
+</details>
+
+
+<details>
+<summary><h2>Tutoriat #7 - 11.12.2026</h2></summary>
+
+### Descriere
+Al șaptelea tutoriat despre funcții de mai multe variabile ($f : \mathbb{R}^2 \to \mathbb{R}$): limită și continuitate (caracterizarea cu șiruri și inegalități utile la majorări), derivate parțiale (inclusiv prin definiție în $(0,0)$ pentru funcții definite pe ramuri), diferențiabilitate, legăturile dintre noțiuni (și contrapozitiva) și ecuația planului tangent. Găsiți un algoritm pas cu pas pentru rezolvarea exercițiilor în $(0,0)$, 5 exemple rezolvate și o listă de probleme propuse.
+
+### Fișier .pdf + Sursă
+- [Tutoriat VII (PDF)](TutoriatVII/Tutoriat7AM.pdf)
+- [Sursa LaTeX](TutoriatVII/Tutoriat7AM.tex)
 
 </details>

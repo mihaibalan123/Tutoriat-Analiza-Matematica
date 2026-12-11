@@ -1,0 +1,400 @@
+\documentclass[12pt, a4paper]{report}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[romanian]{babel}
+\usepackage{indentfirst}
+
+\usepackage{csquotes}
+\DeclareQuoteStyle{romanian}
+{\quotedblbase}
+{\textquotedblright}
+{\guillemotleft}
+{\guillemotright}
+
+\usepackage{setspace}
+\onehalfspacing
+
+\usepackage[margin=2.5cm]{geometry}
+
+\usepackage{graphicx}
+
+\usepackage[
+colorlinks,
+linkcolor={black},
+menucolor={black},
+citecolor={black},
+urlcolor={blue}
+]{hyperref}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{enumitem}
+
+\DeclarePairedDelimiter\abs{\lvert}{\rvert}
+\DeclarePairedDelimiter\norm{\lVert}{\rVert}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\pd}[2]{\dfrac{\partial #1}{\partial #2}}
+
+\usepackage{fancyhdr}
+
+\title{Analiză Matematică -- Tutoriat VII\\ Derivate Parțiale și Diferențiabilitate}
+\author{Ristea Octavian-Cristian \and Bălan Mihai}
+
+\begin{document}
+
+	\begin{titlepage}
+		\centering
+		\vspace*{2cm}
+		{\Huge \bfseries Analiză Matematică \par}
+		\vspace{1cm}
+		{\Large \bfseries Tutoriat VII: Derivate Parțiale și Diferențiabilitate \par}
+		\vspace{0.5cm}
+		{\large Continuitatea funcțiilor de mai multe variabile, derivate parțiale, diferențiala \par}
+		\vfill
+		{\Large \textbf{Autori:} \\ Ristea Octavian-Cristian \\ Bălan Mihai \par}
+		\vspace{1.5cm}
+		{\large Universitatea din București \par}
+		{\large Facultatea de Matematică și Informatică \par}
+		\vspace{2cm}
+	\end{titlepage}
+
+	\fancypagestyle{main}{
+		\fancyhf{}
+		\renewcommand\headrulewidth{0.4pt}
+		\fancyhead[L]{\small Analiză Matematică -- Tutoriat VII}
+		\fancyhead[R]{\small Derivate Parțiale și Diferențiabilitate}
+		\fancyfoot[C]{\thepage}
+	}
+
+	\cleardoublepage
+	\tableofcontents
+	\cleardoublepage
+
+	\pagestyle{main}
+
+	\chapter{Continuitate și Derivate Parțiale}
+
+	Lucrăm cu funcții $f : \R^2 \to \R$, $f = f(x, y)$. Pentru $(x, y) \in \R^2$ notăm \textbf{norma}
+	\[
+	\norm{(x, y)} = \sqrt{x^2 + y^2},
+	\]
+	astfel că distanța dintre $(x, y)$ și $(a, b)$ este $\norm{(x, y) - (a, b)} = \sqrt{(x - a)^2 + (y - b)^2}$. Avem $(x, y) \to (a, b) \iff \norm{(x, y) - (a, b)} \to 0$.
+
+	\section{Limită și Continuitate}
+
+	Funcția $f$ este \textbf{continuă} în $(a, b)$ dacă
+	\[
+	\lim_{(x, y) \to (a, b)} f(x, y) = f(a, b).
+	\]
+
+	\paragraph{Caracterizare cu șiruri.} $f$ este continuă în $(a, b)$ $\iff$ pentru orice șir $(x_n, y_n) \to (a, b)$ avem $f(x_n, y_n) \to f(a, b)$.
+
+	\paragraph{Consecințe practice.}
+	\begin{itemize}
+		\item Dacă găsim \textbf{un} șir $(x_n, y_n) \to (a, b)$ cu $f(x_n, y_n) \not\to f(a, b)$, atunci $f$ \textbf{nu} este continuă în $(a, b)$.
+		\item Dacă găsim două șiruri $(x_n, y_n) \to (a, b)$ și $(x_n', y_n') \to (a, b)$ cu $f(x_n, y_n)$ și $f(x_n', y_n')$ având limite diferite, atunci limita nu există.
+		\item Pentru a arăta că limita \textbf{există} nu ajunge să verificăm câteva șiruri sau drepte prin punct: trebuie o \textbf{majorare}. Dacă $\abs{f(x, y) - L} \le g(x, y)$ și $g(x, y) \to 0$, atunci $f(x, y) \to L$.
+	\end{itemize}
+
+	\paragraph{Funcții elementare.} Sumele, produsele, câturile (cu numitor nenul), compunerile funcțiilor elementare ($x^k$, $e^x$, $\sin$, $\cos$, $\ln$, $\sqrt{\cdot}$ etc.) sunt continue pe domeniul lor. Deci, pentru o funcție definită pe ramuri, singurul punct problematic este de obicei $(0, 0)$.
+
+	\section{Inegalități Utile la Majorări}
+
+	Pentru orice $x, y \in \R$:
+	\[
+	\abs{x} \le \sqrt{x^2 + y^2}, \qquad \abs{y} \le \sqrt{x^2 + y^2}, \qquad \frac{x^2}{x^2 + y^2} \le 1, \qquad \abs{xy} \le \frac{x^2 + y^2}{2}.
+	\]
+	De asemenea $\abs{\sin t} \le \abs{t}$, $\abs{\cos t} \le 1$ și $0 \le \ln(1 + t) \le t$ pentru $t \ge 0$.
+
+	\section{Derivate Parțiale}
+
+	Derivata parțială în raport cu $x$ a lui $f$ în $(a, b)$ este (dacă limita există și e finită)
+	\[
+	\pd{f}{x}(a, b) = \lim_{x \to a} \frac{f(x, b) - f(a, b)}{x - a},
+	\]
+	iar derivata parțială în raport cu $y$ este
+	\[
+	\pd{f}{y}(a, b) = \lim_{y \to b} \frac{f(a, y) - f(a, b)}{y - b}.
+	\]
+	Practic: pentru $\pd{f}{x}$ ținem $y$ \textbf{constant} și derivăm în $x$; pentru $\pd{f}{y}$ ținem $x$ constant și derivăm în $y$.
+
+	\paragraph{Funcții definite pe ramuri.} Dacă
+	\[
+	f(x, y) =
+	\begin{cases}
+		g(x, y), & (x, y) \neq (0, 0) \\
+		0, & (x, y) = (0, 0)
+	\end{cases}
+	\]
+	atunci:
+	\begin{itemize}
+		\item în $(x, y) \neq (0, 0)$ derivăm $g$ cu regulile obișnuite;
+		\item în $(0, 0)$ \textbf{trebuie} folosită definiția:
+		\[
+		\pd{f}{x}(0, 0) = \lim_{x \to 0} \frac{f(x, 0) - f(0, 0)}{x - 0}, \qquad \pd{f}{y}(0, 0) = \lim_{y \to 0} \frac{f(0, y) - f(0, 0)}{y - 0}.
+		\]
+	\end{itemize}
+
+	\paragraph{Atenție.} Existența derivatelor parțiale într-un punct \textbf{nu} implică continuitatea funcției în acel punct (vezi Exemplul 3).
+
+	\chapter{Diferențiabilitate}
+
+	\section{Definiția Diferențiabilității}
+
+	Fie $f : \R^2 \to \R$ și $(a, b) \in \R^2$. Spunem că $f$ este \textbf{diferențiabilă} în $(a, b)$ dacă există o aplicație liniară $df(a, b) : \R^2 \to \R$ astfel încât
+	\[
+	\lim_{(x, y) \to (a, b)} \frac{f(x, y) - f(a, b) - df(a, b)\big((x, y) - (a, b)\big)}{\norm{(x, y) - (a, b)}} = 0.
+	\]
+
+	\paragraph{Diferențiala.} Dacă $f$ este diferențiabilă în $(a, b)$, atunci există $\pd{f}{x}(a, b)$, $\pd{f}{y}(a, b)$ și
+	\[
+	df(a, b)(h, k) = \pd{f}{x}(a, b)\, h + \pd{f}{y}(a, b)\, k,
+	\]
+	adică $df(a, b) = \pd{f}{x}(a, b)\, dx + \pd{f}{y}(a, b)\, dy$. Deci singurul candidat posibil pentru diferențială este cel dat de derivatele parțiale.
+
+	\section{Legături între Noțiuni}
+
+	\begin{itemize}
+		\item $f$ diferențiabilă în $(a, b)$ $\implies$ $f$ continuă în $(a, b)$;
+		\item $f$ diferențiabilă în $(a, b)$ $\implies$ $f$ are derivate parțiale în $(a, b)$;
+		\item (\textbf{condiție suficientă}) dacă $f$ are derivate parțiale într-o vecinătate a lui $(a, b)$ și acestea sunt continue în $(a, b)$, atunci $f$ este diferențiabilă în $(a, b)$.
+	\end{itemize}
+	Reciprocele \textbf{nu} sunt adevărate. Pe scurt:
+	\[
+	\boxed{\text{derivate parțiale continue} \implies \text{diferențiabilă} \implies \text{continuă și cu derivate parțiale}}
+	\]
+
+	\paragraph{Contrapozitiva (foarte utilă).} Dacă $f$ nu e continuă în $(a, b)$ sau dacă una dintre derivatele parțiale nu există în $(a, b)$, atunci $f$ \textbf{nu} este diferențiabilă în $(a, b)$.
+
+	\section{Planul Tangent}
+
+	Dacă $f$ este diferențiabilă în $(a, b)$, graficul lui $f$ are plan tangent în punctul $(a, b, f(a, b))$, de ecuație
+	\[
+	z = f(a, b) + \pd{f}{x}(a, b)(x - a) + \pd{f}{y}(a, b)(y - b).
+	\]
+
+	\chapter{Cum Rezolvăm un Exercițiu}
+
+	La exerciții apare, de regulă, o funcție de forma
+	\[
+	f(x, y) =
+	\begin{cases}
+		g(x, y), & (x, y) \neq (0, 0) \\
+		0, & (x, y) = (0, 0)
+	\end{cases}
+	\]
+	și se cere: \textit{a) studiați continuitatea; b) determinați derivatele parțiale; c) studiați diferențiabilitatea în $(0, 0)$.}
+
+	\begin{enumerate}[label=\textbf{Pas \arabic*:}, leftmargin=*, align=left]
+		\item \textbf{Continuitatea.}
+		\begin{itemize}
+			\item Pe $\R^2 \setminus \{(0, 0)\}$, $f$ este continuă (operații cu funcții elementare).
+			\item În $(0, 0)$ avem două variante:
+			\begin{itemize}
+				\item căutăm o majorare $0 \le \abs{f(x, y)} \le h(x, y)$ cu $h(x, y) \to 0$; atunci $\lim_{(x, y) \to (0, 0)} f(x, y) = 0 = f(0, 0)$, deci $f$ e continuă;
+				\item sau găsim $(x_n, y_n) \to (0, 0)$ cu $\lim_{n \to \infty} f(x_n, y_n) \neq 0 = f(0, 0)$ (de exemplu $x_n = \frac{1}{n}$, $y_n = \frac{1}{n}$ sau $\frac{1}{n^2}$); atunci $f$ \textbf{nu} e continuă.
+			\end{itemize}
+		\end{itemize}
+		\item \textbf{Derivatele parțiale.}
+		\begin{itemize}
+			\item Pentru $(x, y) \neq (0, 0)$: $\pd{f}{x}(x, y) = \pd{g}{x}(x, y)$ și $\pd{f}{y}(x, y) = \pd{g}{y}(x, y)$ (reguli de derivare).
+			\item În $(0, 0)$, \textbf{cu definiția}:
+			\[
+			\pd{f}{x}(0, 0) = \lim_{x \to 0} \frac{f(x, 0) - f(0, 0)}{x}, \qquad \pd{f}{y}(0, 0) = \lim_{y \to 0} \frac{f(0, y) - f(0, 0)}{y}.
+			\]
+		\end{itemize}
+		\item \textbf{Diferențiabilitatea în $(0, 0)$.} Dacă $f$ nu e continuă în $(0, 0)$ sau o derivată parțială nu există, ne oprim: $f$ \textbf{nu} e diferențiabilă. Altfel, calculăm
+		\[
+		L = \lim_{(x, y) \to (0, 0)} \frac{f(x, y) - f(0, 0) - \pd{f}{x}(0, 0)\, x - \pd{f}{y}(0, 0)\, y}{\sqrt{x^2 + y^2}}.
+		\]
+		\item \textbf{Concluzie:}
+		\begin{itemize}
+			\item $L = 0$ (se arată cu o majorare) $\implies$ $f$ este diferențiabilă în $(0, 0)$ și $df(0, 0) = \pd{f}{x}(0, 0)\, dx + \pd{f}{y}(0, 0)\, dy$;
+			\item $L \neq 0$, sau limita nu există (se arată cu un șir sau cu două șiruri) $\implies$ $f$ \textbf{nu} este diferențiabilă în $(0, 0)$.
+		\end{itemize}
+	\end{enumerate}
+
+	\paragraph{Sfat.} Dacă derivatele parțiale în $(0, 0)$ ies $0$, limita din Pasul 3 devine simplu $\displaystyle \lim \frac{f(x, y)}{\sqrt{x^2 + y^2}}$.
+
+	\chapter{Exemple Rezolvate}
+
+	\section{Exemplul 1}
+
+	Fie $f : \R^2 \to \R$, $f(x, y) = x^3 y^2 - 2x e^{y} + \sin(xy)$. Calculați $\pd{f}{x}(x, y)$, $\pd{f}{y}(x, y)$, apoi $\pd{f}{x}(1, 0)$ și $\pd{f}{y}(1, 0)$.
+
+	\paragraph{Derivata în raport cu $x$} ($y$ constant):
+	\[
+	\pd{f}{x}(x, y) = 3x^2 y^2 - 2e^{y} + y\cos(xy).
+	\]
+
+	\paragraph{Derivata în raport cu $y$} ($x$ constant):
+	\[
+	\pd{f}{y}(x, y) = 2x^3 y - 2x e^{y} + x\cos(xy).
+	\]
+
+	\paragraph{În punctul $(1, 0)$.}
+	\[
+	\pd{f}{x}(1, 0) = 0 - 2 + 0 = -2, \qquad \pd{f}{y}(1, 0) = 0 - 2 + 1 = -1.
+	\]
+
+	\paragraph{Observație.} Derivatele parțiale sunt continue pe $\R^2$, deci $f$ este diferențiabilă în orice punct, iar $df(1, 0) = -2\, dx - dy$.
+
+	\section{Exemplul 2}
+
+	Fie $f : \R^2 \to \R$,
+	\[
+	f(x, y) =
+	\begin{cases}
+		\dfrac{x^3 y}{x^2 + y^2}, & (x, y) \neq (0, 0) \\[2mm]
+		0, & (x, y) = (0, 0)
+	\end{cases}
+	\]
+	a) Studiați continuitatea. b) Determinați derivatele parțiale. c) Studiați diferențiabilitatea.
+
+	\paragraph{a) Continuitatea.} Pe $\R^2 \setminus \{(0, 0)\}$, $f$ este cât de funcții polinomiale cu numitor nenul, deci continuă.
+
+	În $(0, 0)$: folosim $\dfrac{x^2}{x^2 + y^2} \le 1$:
+	\[
+	0 \le \abs{f(x, y)} = \abs{x} \cdot \frac{x^2}{x^2 + y^2} \cdot \abs{y} \le \abs{x}\abs{y} \xrightarrow[(x, y) \to (0, 0)]{} 0.
+	\]
+	Deci $\lim_{(x, y) \to (0, 0)} f(x, y) = 0 = f(0, 0)$, adică $f$ este continuă în $(0, 0)$. Rezultă $f$ continuă pe $\R^2$.
+
+	\paragraph{b) Derivatele parțiale.} Pentru $(x, y) \neq (0, 0)$:
+	\[
+	\pd{f}{x}(x, y) = \frac{3x^2 y(x^2 + y^2) - x^3 y \cdot 2x}{(x^2 + y^2)^2} = \frac{x^2 y (x^2 + 3y^2)}{(x^2 + y^2)^2},
+	\]
+	\[
+	\pd{f}{y}(x, y) = \frac{x^3(x^2 + y^2) - x^3 y \cdot 2y}{(x^2 + y^2)^2} = \frac{x^3 (x^2 - y^2)}{(x^2 + y^2)^2}.
+	\]
+	În $(0, 0)$, cu definiția: $f(x, 0) = 0$ pentru $x \neq 0$ și $f(0, y) = 0$ pentru $y \neq 0$, deci
+	\[
+	\pd{f}{x}(0, 0) = \lim_{x \to 0} \frac{f(x, 0) - f(0, 0)}{x} = \lim_{x \to 0} \frac{0}{x} = 0, \qquad \pd{f}{y}(0, 0) = \lim_{y \to 0} \frac{f(0, y) - f(0, 0)}{y} = 0.
+	\]
+
+	\paragraph{c) Diferențiabilitatea în $(0, 0)$.} $f$ e continuă și are derivate parțiale în $(0, 0)$, deci studiem limita
+	\[
+	L = \lim_{(x, y) \to (0, 0)} \frac{f(x, y) - f(0, 0) - 0 \cdot x - 0 \cdot y}{\sqrt{x^2 + y^2}} = \lim_{(x, y) \to (0, 0)} \frac{x^3 y}{(x^2 + y^2)^{3/2}}.
+	\]
+	Cum $\abs{x}^3 \le (x^2 + y^2)^{3/2}$, obținem
+	\[
+	0 \le \left| \frac{x^3 y}{(x^2 + y^2)^{3/2}} \right| \le \abs{y} \xrightarrow[(x, y) \to (0, 0)]{} 0.
+	\]
+	Deci $L = 0$, adică $f$ \textbf{este diferențiabilă} în $(0, 0)$ și $df(0, 0) = 0 \cdot dx + 0 \cdot dy = 0$.
+
+	\section{Exemplul 3}
+
+	Fie $f : \R^2 \to \R$,
+	\[
+	f(x, y) =
+	\begin{cases}
+		\dfrac{x^2 y}{x^4 + y^2}, & (x, y) \neq (0, 0) \\[2mm]
+		0, & (x, y) = (0, 0)
+	\end{cases}
+	\]
+	a) Studiați continuitatea. b) Determinați derivatele parțiale în $(0, 0)$. c) Studiați diferențiabilitatea în $(0, 0)$.
+
+	\paragraph{a) Continuitatea în $(0, 0)$.} Alegem șirul $(x_n, y_n) = \left(\frac{1}{n}, \frac{1}{n^2}\right) \to (0, 0)$. Atunci
+	\[
+	f(x_n, y_n) = \frac{\frac{1}{n^2} \cdot \frac{1}{n^2}}{\frac{1}{n^4} + \frac{1}{n^4}} = \frac{1/n^4}{2/n^4} = \frac{1}{2} \xrightarrow[n \to \infty]{} \frac{1}{2} \neq 0 = f(0, 0).
+	\]
+	Deci $f$ \textbf{nu} este continuă în $(0, 0)$ (pe $\R^2 \setminus \{(0, 0)\}$ este continuă).
+
+	\textit{Observație:} pe orice dreaptă $y = mx$, $m \neq 0$, avem $f(x, mx) = \dfrac{mx}{x^2 + m^2} \to 0$; deci verificarea pe drepte prin origine \textbf{nu} ajunge pentru a arăta continuitatea. Trebuie majorare sau șiruri bine alese (aici, pe parabola $y = x^2$).
+
+	\paragraph{b) Derivatele parțiale în $(0, 0)$.} $f(x, 0) = 0$ pentru $x \neq 0$ și $f(0, y) = 0$ pentru $y \neq 0$, deci
+	\[
+	\pd{f}{x}(0, 0) = \lim_{x \to 0} \frac{f(x, 0) - 0}{x} = 0, \qquad \pd{f}{y}(0, 0) = \lim_{y \to 0} \frac{f(0, y) - 0}{y} = 0.
+	\]
+	Derivatele parțiale \textbf{există} în $(0, 0)$, deși $f$ nu e continuă acolo.
+
+	\paragraph{c) Diferențiabilitatea.} Dacă $f$ ar fi diferențiabilă în $(0, 0)$, ar fi continuă în $(0, 0)$. Contradicție cu punctul a). Deci $f$ \textbf{nu} este diferențiabilă în $(0, 0)$.
+
+	\section{Exemplul 4}
+
+	Fie $f : \R^2 \to \R$, $f(x, y) = \sqrt{\abs{xy}}$. Studiați continuitatea, derivatele parțiale și diferențiabilitatea în $(0, 0)$.
+
+	\paragraph{Continuitatea.} Din $\abs{xy} \le \frac{x^2 + y^2}{2}$ obținem
+	\[
+	0 \le f(x, y) \le \sqrt{\frac{x^2 + y^2}{2}} \xrightarrow[(x, y) \to (0, 0)]{} 0 = f(0, 0),
+	\]
+	deci $f$ este continuă în $(0, 0)$.
+
+	\paragraph{Derivatele parțiale.} $f(x, 0) = 0$ și $f(0, y) = 0$, deci
+	\[
+	\pd{f}{x}(0, 0) = \lim_{x \to 0} \frac{f(x, 0) - 0}{x} = 0, \qquad \pd{f}{y}(0, 0) = \lim_{y \to 0} \frac{f(0, y) - 0}{y} = 0.
+	\]
+
+	\paragraph{Diferențiabilitatea.} Dacă $f$ ar fi diferențiabilă în $(0, 0)$, atunci $df(0, 0) = 0$ și ar trebui ca
+	\[
+	L = \lim_{(x, y) \to (0, 0)} \frac{\sqrt{\abs{xy}}}{\sqrt{x^2 + y^2}} = 0.
+	\]
+	Alegem $(x_n, y_n) = \left(\frac{1}{n}, \frac{1}{n}\right) \to (0, 0)$:
+	\[
+	\frac{\sqrt{\abs{x_n y_n}}}{\sqrt{x_n^2 + y_n^2}} = \frac{1/n}{\sqrt{2}/n} = \frac{1}{\sqrt{2}} \not\to 0.
+	\]
+	Deci $L \neq 0$, adică $f$ \textbf{nu} este diferențiabilă în $(0, 0)$.
+
+	\section{Exemplul 5}
+
+	Fie $a \in \R$ și $f : \R^2 \to \R$,
+	\[
+	f(x, y) =
+	\begin{cases}
+		(1 + x^2 y^2)^{\frac{1}{x^2 + y^2}}, & (x, y) \neq (0, 0) \\[2mm]
+		a, & (x, y) = (0, 0)
+	\end{cases}
+	\]
+	Determinați $a$ pentru care $f$ este continuă în $(0, 0)$.
+
+	Pentru $(x, y) \neq (0, 0)$ scriem
+	\[
+	f(x, y) = \exp\left( \frac{\ln(1 + x^2 y^2)}{x^2 + y^2} \right).
+	\]
+	Folosind $0 \le \ln(1 + t) \le t$ pentru $t \ge 0$ și $x^2 y^2 \le \dfrac{(x^2 + y^2)^2}{4}$:
+	\[
+	0 \le \frac{\ln(1 + x^2 y^2)}{x^2 + y^2} \le \frac{x^2 y^2}{x^2 + y^2} \le \frac{x^2 + y^2}{4} \xrightarrow[(x, y) \to (0, 0)]{} 0.
+	\]
+	Deci exponentul tinde la $0$, iar
+	\[
+	\lim_{(x, y) \to (0, 0)} f(x, y) = e^0 = 1.
+	\]
+	Funcția este continuă în $(0, 0)$ $\iff$ $a = \displaystyle\lim_{(x, y) \to (0, 0)} f(x, y)$, adică $\boxed{a = 1}$.
+
+	\chapter{Probleme Propuse}
+
+	\textbf{Pentru fiecare funcție $f : \R^2 \to \R$ de mai jos, studiați continuitatea, determinați derivatele parțiale și studiați diferențiabilitatea (în $(0, 0)$, acolo unde funcția e definită pe ramuri):}
+
+	\begin{enumerate}[label=\textbf{\arabic*.}]
+		\item $f(x, y) = x^2 y^3 + 4x e^{y^2} - \sin(xy^2)$. Calculați $\pd{f}{x}(x, y)$, $\pd{f}{y}(x, y)$, apoi $\pd{f}{x}(1, 0)$ și $\pd{f}{y}(1, 0)$.
+		\item $f(x, y) = \begin{cases} \dfrac{x^2 y^2}{x^2 + y^2}, & (x, y) \neq (0, 0) \\[2mm] 0, & (x, y) = (0, 0) \end{cases}$
+		\item $f(x, y) = \begin{cases} \dfrac{x y^2}{x^2 + y^4}, & (x, y) \neq (0, 0) \\[2mm] 0, & (x, y) = (0, 0) \end{cases}$
+		\item $f(x, y) = \begin{cases} \dfrac{x^3 - y^3}{x^2 + y^2}, & (x, y) \neq (0, 0) \\[2mm] 0, & (x, y) = (0, 0) \end{cases}$
+		\item $f(x, y) = \sqrt{x^2 + y^2}$.
+		\item Fie $a \in \R$ și
+		\[
+		f(x, y) = \begin{cases} \dfrac{\sin(x^3 + y^3)}{x^2 + y^2}, & (x, y) \neq (0, 0) \\[2mm] a, & (x, y) = (0, 0) \end{cases}
+		\]
+		a) Determinați $a$ pentru care $f$ este continuă în $(0, 0)$.
+		b) Pentru acest $a$, determinați $\pd{f}{x}(0, 0)$ și $\pd{f}{y}(0, 0)$.
+	\end{enumerate}
+
+	\bigskip
+	\noindent\textbf{Demonstrați, folosind definițiile:}
+	\vspace{0.2cm}
+
+	\begin{enumerate}[label=\textbf{\arabic*.}, resume]
+		\item $f(x, y) = xy$ este diferențiabilă în orice punct $(a, b) \in \R^2$ și $df(a, b)(h, k) = bh + ak$.
+		\item Dacă $f : \R^2 \to \R$ este diferențiabilă în $(a, b)$, atunci $f$ este continuă în $(a, b)$.
+		\item Fie
+		\[
+		f(x, y) = \begin{cases} (x^2 + y^2) \sin\dfrac{1}{x^2 + y^2}, & (x, y) \neq (0, 0) \\[2mm] 0, & (x, y) = (0, 0) \end{cases}
+		\]
+		Arătați că $f$ este diferențiabilă în $(0, 0)$, dar derivatele parțiale \textbf{nu} sunt continue în $(0, 0)$.
+	\end{enumerate}
+
+\end{document}
